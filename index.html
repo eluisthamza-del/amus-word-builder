@@ -1,0 +1,3678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Amu's Word Builder (Shareable)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&family=Noto+Nastaliq+Urdu:wght@500;600;700&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Sans+Devanagari:wght@500;700;900&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-top:#7dd3fc; --sky-bottom:#e0f2fe;
+    --ground:#86c06c; --ground-dark:#5da244;
+    --ink:#1e293b; --ink-soft:#475569;
+    --card:#ffffff; --card-border:#e2e8f0;
+    --track-rail:#64748b; --track-wood:#92400e;
+    --blue:#2563eb; --blue-dark:#1d4ed8; --blue-soft:#dbeafe;
+    --green:#16a34a; --green-dark:#15803d; --green-soft:#dcfce7;
+    --sun:#facc15; --accent:#f97316; --accent-dark:#ea580c;
+    --tile:#fff7ed; --tile-border:#fdba74;
+    --shadow:0 10px 25px rgba(15,23,42,.12);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --sky-top:#0f172a; --sky-bottom:#1e293b;
+      --ground:#14532d; --ground-dark:#166534;
+      --ink:#f1f5f9; --ink-soft:#cbd5e1;
+      --card:#1e293b; --card-border:#334155;
+      --track-rail:#94a3b8; --track-wood:#b45309;
+      --blue-soft:#1e3a5f; --green-soft:#14532d;
+      --tile:#292524; --tile-border:#9a3412;
+      --shadow:0 10px 25px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Nunito",system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-bottom) 55%,var(--ground) 55.2%,var(--ground-dark) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  button,[role="button"],select,input{font-family:inherit;min-height:44px}
+  h1,h2,h3,.display{font-family:"Baloo 2","Nunito",sans-serif}
+
+  .wrap{max-width:980px;margin:0 auto;padding:18px 16px 40px;position:relative}
+
+  /* ---------- Header ---------- */
+  header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+  .title-block h1{font-size:clamp(28px,5vw,42px);line-height:1;margin:0;font-weight:800;letter-spacing:.2px}
+  .title-block h1 .world{color:var(--accent-dark)}
+  @media (prefers-color-scheme: dark){.title-block h1 .world{color:#fdba74}}
+  .title-block p{margin:6px 0 0;color:var(--ink-soft);font-weight:700;font-size:15px;max-width:46ch}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .pill{
+    display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--card-border);
+    border-radius:999px;padding:6px 8px 6px 14px;box-shadow:var(--shadow);font-weight:800;font-size:14px
+  }
+  .pill select{border:none;background:transparent;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;padding:6px 4px;min-height:36px}
+  .icon-btn{
+    width:44px;height:44px;border-radius:999px;border:2px solid var(--card-border);background:var(--card);
+    display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow);color:var(--ink)
+  }
+  .icon-btn[aria-pressed="false"]{opacity:.55}
+  .icon-btn svg{width:22px;height:22px}
+
+  /* ---------- Mode tabs ---------- */
+  .tabs{display:flex;gap:8px;background:var(--card);border:2px solid var(--card-border);border-radius:999px;padding:6px;box-shadow:var(--shadow);margin-bottom:16px}
+  .tab{flex:1;border:none;background:transparent;border-radius:999px;padding:10px 12px;font-family:"Baloo 2";font-weight:700;font-size:16px;cursor:pointer;color:var(--ink-soft);min-height:44px}
+  .tab.active{background:var(--accent);color:#fff;box-shadow:0 4px 10px rgba(249,115,22,.35)}
+  .tab:focus-visible,.icon-btn:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+  /* ---------- Cards ---------- */
+  .card{background:var(--card);border:2px solid var(--card-border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+
+  /* ---------- Clue ---------- */
+  .clue-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .clue-emoji{font-size:64px;line-height:1;background:var(--blue-soft);border-radius:18px;width:96px;height:96px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .clue-text h2{margin:0 0 4px;font-size:22px}
+  .clue-text p{margin:0;color:var(--ink-soft);font-weight:700}
+  .clue-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    border:none;border-radius:999px;padding:10px 18px;font-family:"Baloo 2";font-weight:700;font-size:15px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;min-height:44px
+  }
+  .btn svg{width:18px;height:18px}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-ghost{background:transparent;border:2px solid var(--card-border);color:var(--ink)}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-accent:hover{background:var(--accent-dark)}
+  .btn-accent:disabled{opacity:.45;cursor:not-allowed}
+  .progress-line{margin-top:12px;font-weight:800;color:var(--ink-soft);font-size:14px}
+  .progress-line .stars{color:#eab308;letter-spacing:2px}
+
+  /* ---------- Station / Track ---------- */
+  .station{position:relative;padding:26px 10px 8px;overflow:hidden;border-radius:var(--radius)}
+  .station-scene{position:relative}
+  .train-scroll{overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .train-wrap{display:flex;align-items:flex-end;gap:6px;width:max-content;min-width:100%;justify-content:center;padding:0 8px;position:relative;transition:transform 2s cubic-bezier(.45,.02,.7,.4)}
+  /* The engine is at the left end of an LTR train, chimney and
+     steam at its front, so a finished train departs leftwards,
+     engine first, carriages following behind it. */
+  .train-wrap.departing{transform:translateX(-120vw)}
+  .train-wrap.shake{animation:shake .45s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+
+  .loco{flex:0 0 auto;width:104px;text-align:center;position:relative}
+  .loco-body{background:linear-gradient(180deg,#ef4444,#b91c1c);border-radius:14px 18px 8px 8px;height:74px;position:relative;border:3px solid rgba(0,0,0,.15)}
+  .loco-body::before{content:"";position:absolute;left:10px;top:-16px;width:22px;height:18px;background:#334155;border-radius:5px 5px 0 0}
+  .loco-body::after{content:"";position:absolute;right:12px;top:12px;width:26px;height:22px;background:#fef9c3;border-radius:6px;border:2px solid rgba(0,0,0,.15)}
+  .loco-face{position:absolute;left:12px;bottom:10px;font-family:"Baloo 2";font-weight:800;color:#fff;font-size:13px;letter-spacing:.5px}
+  .steam{position:absolute;top:-34px;left:8px;width:26px;height:26px;pointer-events:none}
+  .steam span{position:absolute;bottom:0;border-radius:50%;background:rgba(255,255,255,.9);opacity:0}
+  .departing .steam span{animation:puff 1.1s ease-out infinite}
+  .steam span:nth-child(1){width:12px;height:12px;left:2px}
+  .steam span:nth-child(2){width:18px;height:18px;left:8px;animation-delay:.25s!important}
+  .steam span:nth-child(3){width:24px;height:24px;left:0;animation-delay:.5s!important}
+  @keyframes puff{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.95}100%{transform:translateY(-34px) scale(1.5);opacity:0}}
+  @media (prefers-color-scheme: dark){.steam span{background:rgba(226,232,240,.85)}}
+
+  .wheels{display:flex;justify-content:space-around;padding:4px 6px 0}
+  .wheel{width:20px;height:20px;border-radius:50%;background:#1e293b;border:4px solid #94a3b8;flex:0 0 auto}
+  .departing .wheel{animation:spin .5s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .wheel::after{content:"";display:block;width:4px;height:4px;background:#e2e8f0;border-radius:50%;margin:4px auto}
+
+  .carriage{flex:0 0 auto;width:clamp(58px,13vw,76px);text-align:center}
+  .carriage-body{
+    height:74px;border-radius:12px;border:3px solid rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;
+    font-family:"Baloo 2";font-weight:800;font-size:clamp(26px,6vw,36px);color:#fff;position:relative;user-select:none
+  }
+  .carriage.slot{cursor:pointer}
+  .carriage.slot .carriage-body{border-style:dashed;color:var(--ink-soft)}
+  .carriage.slot.empty-vowel .carriage-body{background:var(--green-soft)}
+  .carriage.slot.empty-cons .carriage-body{background:var(--blue-soft)}
+  .carriage.slot.filled-vowel .carriage-body{background:linear-gradient(180deg,#22c55e,var(--green-dark));color:#fff;border-style:solid}
+  .carriage.slot.filled-cons .carriage-body{background:linear-gradient(180deg,#3b82f6,var(--blue-dark));color:#fff;border-style:solid}
+  .carriage.slot .carriage-body .slot-hint{font-size:12px;font-weight:800;letter-spacing:.2px;opacity:.75;font-family:"Nunito";white-space:nowrap}
+  .carriage-body{overflow:hidden;padding:0 2px}
+  .carriage.free .carriage-body.vowel{background:linear-gradient(180deg,#22c55e,var(--green-dark))}
+  .carriage.free .carriage-body.cons{background:linear-gradient(180deg,#3b82f6,var(--blue-dark))}
+  .carriage.slot.dragover .carriage-body{outline:4px solid var(--sun);outline-offset:2px}
+  .carriage-label{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-soft);margin-top:2px}
+
+  .track{margin-top:2px;height:26px;position:relative}
+  .track::before{content:"";position:absolute;left:0;right:0;top:4px;height:5px;background:var(--track-rail);border-radius:3px;box-shadow:0 10px 0 var(--track-rail)}
+  .track-ties{position:absolute;left:0;right:0;top:0;height:24px;background:repeating-linear-gradient(90deg,var(--track-wood) 0 14px,transparent 14px 44px);opacity:.85;border-radius:2px}
+
+  .feedback{min-height:30px;text-align:center;font-family:"Baloo 2";font-weight:700;font-size:19px;margin-top:10px}
+  .feedback.good{color:var(--green-dark)}
+  @media (prefers-color-scheme: dark){.feedback.good{color:#4ade80}}
+  .feedback.try{color:var(--accent-dark)}
+  @media (prefers-color-scheme: dark){.feedback.try{color:#fdba74}}
+
+  /* ---------- Letter tiles ---------- */
+  .tiles-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .tiles-head h3{margin:0;font-size:19px}
+  .tiles-head p{margin:0;color:var(--ink-soft);font-weight:700;font-size:13px}
+  .tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:64px}
+  .tile{
+    width:58px;height:58px;border-radius:14px;border:3px solid var(--tile-border);background:var(--tile);
+    font-family:"Baloo 2";font-weight:800;font-size:28px;color:var(--ink);cursor:grab;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 0 var(--tile-border);transition:transform .12s,opacity .12s;padding:0
+  }
+  .tile:active{cursor:grabbing;transform:scale(.95)}
+  .tile.used{opacity:.18;pointer-events:none;transform:scale(.9)}
+  .tile.vowel-tile{border-color:#86efac;box-shadow:0 4px 0 #86efac}
+  @media (prefers-color-scheme: dark){.tile.vowel-tile{border-color:#166534;box-shadow:0 4px 0 #166534}}
+  .alphabet{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+  .alphabet .tile{width:100%;height:52px;font-size:24px}
+
+  .free-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  .free-word-preview{text-align:center;font-family:"Baloo 2";font-weight:800;font-size:22px;letter-spacing:3px;min-height:30px;margin-top:6px}
+
+  /* ---------- Legend ---------- */
+  .legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+  .legend-item{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--ink-soft)}
+  .swatch{width:22px;height:22px;border-radius:7px;border:2px solid rgba(0,0,0,.12)}
+  .swatch.blue{background:#3b82f6}.swatch.green{background:#22c55e}
+
+  /* ---------- Depot ---------- */
+  .depot-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .depot-head h3{margin:0;font-size:19px}
+  .depot-count{font-weight:800;color:var(--ink-soft);font-size:14px}
+  .depot-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .depot-chip{
+    display:inline-flex;align-items:center;gap:8px;background:var(--blue-soft);border:2px solid var(--card-border);
+    border-radius:999px;padding:6px 8px 6px 14px;font-family:"Baloo 2";font-weight:800;letter-spacing:1.5px;font-size:15px
+  }
+  .depot-chip button{border:none;background:var(--card);border-radius:999px;width:36px;height:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+  .depot-chip button svg{width:16px;height:16px}
+  .depot-empty{color:var(--ink-soft);font-weight:700;margin-top:10px}
+
+  /* ---------- Add word ---------- */
+  .add-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .add-row input[type="text"]{
+    flex:1 1 180px;border:2px solid var(--card-border);border-radius:12px;padding:10px 14px;font-size:16px;font-weight:700;
+    background:var(--card);color:var(--ink);text-transform:uppercase;min-height:44px
+  }
+  .add-row input[type="text"]::placeholder{text-transform:none}
+  .add-note{color:var(--ink-soft);font-weight:700;font-size:13px;margin:10px 0 0}
+  details summary{cursor:pointer;font-family:"Baloo 2";font-weight:700;font-size:17px;min-height:44px;display:flex;align-items:center}
+
+  footer{ text-align:center;color:var(--ink-soft);font-weight:700;font-size:13px;padding:6px 0 10px}
+
+
+  /* ---------- Urdu (RTL) pack ---------- */
+  body.pack-rtl .train-wrap{flex-direction:row-reverse}
+  /* In RTL packs the engine sits at the right end of the train,
+     so it departs rightwards, engine first, carriages following
+     behind it. The engine graphic is mirrored to face right:
+     chimney and steam at the front (right), cab window behind. */
+  body.pack-rtl .train-wrap.departing{transform:translateX(120vw)}
+  body.pack-rtl .loco-body::before{left:auto;right:10px}
+  body.pack-rtl .loco-body::after{right:auto;left:12px}
+  body.pack-rtl .loco-face{left:auto;right:12px}
+  body.pack-rtl .steam{left:auto;right:8px}
+  body.pack-rtl .tiles,body.pack-rtl .alphabet,body.pack-rtl .depot-list{direction:rtl}
+  body.pack-rtl .clue-text{text-align:right}
+  body.pack-rtl .clue-actions{margin-left:0;margin-right:auto}
+  body.pack-rtl .tile,body.pack-rtl .carriage-body,body.pack-rtl .clue-text h2,body.pack-rtl .clue-text p,
+  body.pack-rtl .free-word-preview,body.pack-rtl .depot-chip,body.pack-rtl #customWord,body.pack-rtl .feedback{
+    font-family:"Noto Nastaliq Urdu","Baloo 2",serif}
+  body.pack-rtl .tile{font-size:20px;line-height:2.1}
+  body.pack-rtl .alphabet .tile{font-size:19px}
+  body.pack-rtl .carriage-body{font-size:clamp(19px,5vw,27px);line-height:2.1}
+  body.pack-rtl .carriage.slot .carriage-body .slot-hint{font-family:"Noto Nastaliq Urdu",serif;font-size:11px;line-height:2}
+  body.pack-rtl .free-word-preview{letter-spacing:0;line-height:2.1}
+  body.pack-rtl .clue-emoji{font-family:inherit}
+  body.pack-rtl #customWord{direction:rtl;text-transform:none;text-align:right}
+  body.pack-rtl .depot-chip{letter-spacing:0;line-height:2}
+
+
+  /* ---------- Language dropdown speaker ----------
+     Languages are chosen only from the dropdown list; they are not
+     displayed openly. The one discreet speaker button beside the
+     dropdown plays the recorded name of the selected language. */
+  #langNameBtn{font-size:20px;line-height:1}
+
+  /* ---------- Arabic (العربية) & Kashmiri (کٲشُر) packs ----------
+     Both read right-to-left (pack-rtl above: first carriage on the
+     right by the locomotive, train departs rightwards, engine
+     first). Naskh keeps
+     every letter — including Kashmiri ۍ, ۄ, ٲ and ۓ — clear for
+     young builders, where Nastaliq would be harder to pick apart. */
+  body.pack-ar .tile,body.pack-ar .carriage-body,body.pack-ar .clue-text h2,body.pack-ar .clue-text p,
+  body.pack-ar .free-word-preview,body.pack-ar .depot-chip,body.pack-ar #customWord,body.pack-ar .feedback,
+  body.pack-ks .tile,body.pack-ks .carriage-body,body.pack-ks .clue-text h2,body.pack-ks .clue-text p,
+  body.pack-ks .free-word-preview,body.pack-ks .depot-chip,body.pack-ks #customWord,body.pack-ks .feedback{
+    font-family:"Noto Naskh Arabic","Baloo 2",serif}
+  body.pack-ar .tile .char-main,body.pack-ks .tile .char-main{line-height:1.35}
+  body.pack-ar .carriage-body .char-main,body.pack-ks .carriage-body .char-main{line-height:1.35}
+
+  /* ---------- Chinese (中文) pack ---------- */
+  body.pack-zh .tile,body.pack-zh .carriage-body,body.pack-zh .clue-text h2,body.pack-zh .free-word-preview,body.pack-zh .depot-chip,body.pack-zh #customWord{font-family:"Noto Sans SC","Nunito",sans-serif}
+  body.pack-zh #customWord{text-transform:none}
+  body.pack-zh .tile{flex-direction:column;gap:1px;line-height:1.05}
+  body.pack-zh .alphabet .tile{height:62px}
+  body.pack-zh .carriage-body{flex-direction:column;gap:1px;line-height:1.05}
+  .tile .char-main,.carriage-body .char-main{line-height:1.05}
+  .tile .pinyin{font-family:"Nunito",sans-serif;font-size:10px;font-weight:700;letter-spacing:.2px;opacity:.75;line-height:1.15}
+  .carriage-body .pinyin{font-family:"Nunito",sans-serif;font-size:10px;font-weight:700;opacity:.88;line-height:1.15;letter-spacing:.2px}
+  body.pack-zh .carriage.slot .carriage-body .slot-hint{font-family:"Nunito",sans-serif;font-size:13px}
+  body.pack-zh .free-word-preview{letter-spacing:2px}
+
+
+  /* ---------- Depot: language-wise dropdown lists ----------
+     To save space, each language's parked words sit behind their own
+     dropdown row showing the language name and word count; tapping
+     the row expands that language's words, tapping again collapses
+     it. Words are still parked language by language, never mixed. */
+  #depotList.depot-list{display:block;margin-top:0}
+  .depot-group{margin-top:10px;border:2px solid var(--card-border);border-radius:14px;background:var(--card);overflow:hidden;direction:ltr}
+  .depot-group:first-child{margin-top:12px}
+  .depot-group-head{font-family:"Baloo 2";font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;
+    padding:10px 14px;min-height:48px;cursor:pointer;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  .depot-group-head::-webkit-details-marker{display:none}
+  .depot-group-head:hover{background:var(--blue-soft)}
+  .depot-group-head:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+  .depot-group-head .depot-group-count{font-family:"Nunito";font-size:13px;font-weight:800;color:var(--ink-soft);
+    background:var(--blue-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .depot-chevron{margin-left:auto;font-size:15px;line-height:1;color:var(--ink-soft);transition:transform .2s ease}
+  .depot-group[open] .depot-chevron{transform:rotate(180deg)}
+  .depot-group[open] .depot-group-head{border-bottom:2px dashed var(--card-border)}
+  .depot-group .depot-list{margin:0;padding:12px 14px 14px}
+  .depot-group[data-lang="en"] .depot-list,.depot-group[data-lang="es"] .depot-list,
+  .depot-group[data-lang="zh"] .depot-list,.depot-group[data-lang="hi"] .depot-list{direction:ltr}
+  @media (prefers-reduced-motion: reduce){.depot-chevron{transition:none}}
+  .depot-group[data-lang="ur"] .depot-list{direction:rtl}
+  .depot-group[data-lang="ur"] .depot-chip{font-family:"Noto Nastaliq Urdu",serif;letter-spacing:0;line-height:2}
+  .depot-group[data-lang="zh"] .depot-chip{font-family:"Noto Sans SC",sans-serif;letter-spacing:.5px}
+  .depot-group[data-lang="hi"] .depot-chip{font-family:"Noto Sans Devanagari",sans-serif;letter-spacing:.5px}
+  .depot-group[data-lang="ar"] .depot-list,.depot-group[data-lang="ks"] .depot-list{direction:rtl}
+  .depot-group[data-lang="ar"] .depot-chip,.depot-group[data-lang="ks"] .depot-chip{font-family:"Noto Naskh Arabic",serif;letter-spacing:0;line-height:1.9}
+  .depot-group[data-lang="ar"] .depot-chip .depot-word,.depot-group[data-lang="ks"] .depot-chip .depot-word{line-height:1.7}
+
+  /* ---------- Hindi (हिन्दी) pack ---------- */
+  body.pack-hi .tile,body.pack-hi .carriage-body,body.pack-hi .clue-text h2,body.pack-hi .free-word-preview,body.pack-hi .depot-chip,body.pack-hi #customWord{font-family:"Noto Sans Devanagari","Nunito",sans-serif}
+  body.pack-hi #customWord{text-transform:none}
+  body.pack-hi .free-word-preview{letter-spacing:1px}
+
+  /* ---------- Roman transliteration (Hindi / Urdu, like Chinese pinyin) ----------
+     Small Roman reading under each Hindi / Urdu letter, on tiles and
+     carriages, so unfamiliar users can sound letters out. The Roman
+     sub-label always reads left-to-right, even inside the RTL Urdu
+     layout, so it never disturbs the Urdu letter order. */
+  .tile .translit,.carriage-body .translit{font-family:"Nunito",sans-serif;font-size:10px;font-weight:800;letter-spacing:.2px;opacity:.78;line-height:1.15;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+  .carriage-body .translit{opacity:.92}
+  body.pack-hi .tile,body.pack-rtl .tile{flex-direction:column;gap:1px}
+  body.pack-hi .tile .char-main{line-height:1.15}
+  body.pack-hi .alphabet .tile{height:62px}
+  body.pack-hi .carriage-body{flex-direction:column;gap:1px}
+  body.pack-hi .carriage-body .char-main{line-height:1.15}
+  body.pack-rtl .tile{height:70px}
+  body.pack-rtl .alphabet .tile{height:70px}
+  body.pack-rtl .tile .char-main{line-height:1.65}
+  body.pack-rtl .carriage-body{flex-direction:column;gap:0;font-size:clamp(18px,4.5vw,24px)}
+  body.pack-rtl .carriage-body .char-main{line-height:1.6}
+  /* Vowel diacritic marks ride on a dotted circle (◌َ ◌ِ ◌ُ …),
+     like Hindi matras, so each mark is readable on its own tile
+     or carriage; a touch larger so the mark itself is clear. */
+  body.pack-rtl .tile .char-main.diacritic,body.pack-rtl .carriage-body .char-main.diacritic{font-size:1.3em;line-height:1.35}
+  body.pack-hi .carriage.slot .carriage-body .slot-hint{font-family:"Nunito",sans-serif;font-size:15px;font-weight:800;direction:ltr;unicode-bidi:isolate}
+  /* 13px so the longer mark hints (tashdīd, sukūn, shadda) fit a carriage */
+  body.pack-rtl .carriage.slot .carriage-body .slot-hint{font-family:"Nunito",sans-serif;font-size:13px;font-weight:800;direction:ltr;unicode-bidi:isolate}
+  .clue-translit{margin:4px 0 0;font-family:"Nunito",sans-serif;font-weight:800;font-size:15px;color:var(--accent-dark);direction:ltr;unicode-bidi:isolate}
+  @media (prefers-color-scheme: dark){.clue-translit{color:#fdba74}}
+  body.pack-rtl .clue-translit{text-align:right}
+  .free-translit{text-align:center;font-family:"Nunito",sans-serif;font-weight:800;font-size:15px;color:var(--accent-dark);direction:ltr;unicode-bidi:isolate;margin-top:2px}
+  @media (prefers-color-scheme: dark){.free-translit{color:#fdba74}}
+  .depot-chip .depot-word{display:flex;flex-direction:column;line-height:1.25}
+  .depot-group[data-lang="ur"] .depot-chip .depot-word{line-height:1.9}
+  .depot-chip .depot-translit{font-family:"Nunito",sans-serif;font-size:11px;font-weight:800;letter-spacing:.2px;opacity:.75;line-height:1.15;direction:ltr;unicode-bidi:isolate}
+
+  /* ---------- Kashmiri word studio ----------
+     Kashmiri's central vowels (ə, ə̄, ɨ), open vowels (ɔ) and
+     secondary articulations are mispronounced by the closest-voice
+     recordings, so the Kashmiri pack lets the learner add words in
+     their own voice. This is a static page: added words and their
+     recordings are kept in this browser's local storage on this
+     device, and the form says so plainly. */
+  .ks-studio h3{margin:0 0 6px;font-size:20px}
+  .ks-studio h4{margin:20px 0 8px;font-size:16px;font-family:"Baloo 2"}
+  .ks-note{color:var(--ink-soft);font-weight:700;font-size:14px;line-height:1.55;margin:6px 0}
+  .ks-device-note{background:var(--green-soft);border:2px solid var(--card-border);border-radius:14px;padding:10px 14px;font-weight:800;font-size:14px;line-height:1.55;margin:10px 0}
+  .ks-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media (max-width:560px){.ks-grid{grid-template-columns:1fr}}
+  .ks-field{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:14px}
+  .ks-field small{color:var(--ink-soft);font-weight:700;line-height:1.45}
+  .ks-field input[type="text"],.ks-field select{
+    border:2px solid var(--card-border);border-radius:12px;padding:10px 14px;font-size:16px;font-weight:700;
+    background:var(--card);color:var(--ink);min-height:44px;width:100%
+  }
+  .ks-field input.ks-spelling{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:22px;line-height:1.9}
+  .ks-recorder{border:2px dashed var(--card-border);border-radius:14px;padding:12px 14px;margin-top:12px}
+  .ks-recorder p{margin:0 0 10px;color:var(--ink-soft);font-weight:700;font-size:14px;line-height:1.55}
+  .ks-rec-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .ks-rec-actions audio{max-width:100%;height:40px}
+  .ks-upload{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--card-border);border-radius:999px;
+    padding:10px 18px;font-family:"Baloo 2";font-weight:700;font-size:15px;cursor:pointer;min-height:44px;background:transparent;color:var(--ink)}
+  .ks-upload input[type="file"]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .ks-upload:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+  .btn-recording{background:#dc2626!important;color:#fff!important}
+  .ks-status{font-weight:800;font-size:14px;margin:10px 0 0;line-height:1.55}
+  .ks-status.err{color:#b91c1c}
+  @media (prefers-color-scheme: dark){.ks-status.err{color:#fca5a5}}
+  .ks-status.good{color:var(--green-dark)}
+  @media (prefers-color-scheme: dark){.ks-status.good{color:#4ade80}}
+  .ks-manage{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .ks-manage li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:2px solid var(--card-border);border-radius:14px;padding:10px 12px}
+  .ks-manage .ks-word{font-family:"Noto Naskh Arabic",serif;font-size:22px;line-height:1.8;direction:rtl}
+  .ks-manage .ks-meta{color:var(--ink-soft);font-weight:700;font-size:13px}
+  .ks-manage .ks-spacer{flex:1}
+  .ks-manage .btn{padding:8px 14px;font-size:14px}
+  .btn-danger{background:#dc2626;color:#fff}
+  .ks-empty{color:var(--ink-soft);font-weight:700;margin-top:8px}
+  /* Insert buttons for Kashmiri marks / transliteration signs that
+     are hard to type: ٔ ٕ ٟ ٚ ٖ ٗ in the spelling, ə ə̄ ɨ ɔ ʰ ʲ ʷ
+     in the Roman reading. */
+  .ks-insert-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .ks-insert-btn{border:2px solid var(--card-border);background:var(--tile);color:var(--ink);
+    border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px;cursor:pointer;min-height:36px;line-height:1.5}
+  .ks-insert-btn.ks-insert-mark{font-family:"Noto Naskh Arabic",serif;font-size:17px}
+  .ks-insert-btn:hover{border-color:var(--tile-border)}
+  /* Correcting a built-in word: searchable list, then the form. */
+  .ks-builtin-list{list-style:none;margin:10px 0 0;padding:4px;display:flex;flex-direction:column;gap:8px;
+    max-height:348px;overflow-y:auto;border:2px solid var(--card-border);border-radius:14px}
+  .ks-builtin-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;text-align:left;
+    border:2px solid var(--card-border);border-radius:14px;padding:8px 12px;background:var(--card);
+    color:var(--ink);cursor:pointer;font-family:inherit}
+  .ks-builtin-item:hover{border-color:var(--tile-border)}
+  .ks-builtin-item.selected{background:var(--blue-soft);border-color:var(--blue)}
+  .ks-builtin-item .ks-word{font-family:"Noto Naskh Arabic",serif;font-size:22px;line-height:1.8;direction:rtl}
+  .ks-builtin-item .ks-meta{color:var(--ink-soft);font-weight:700;font-size:13px}
+  .ks-badge{display:inline-flex;align-items:center;background:var(--green-soft);border:1.5px solid var(--card-border);
+    border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;line-height:1.5;white-space:nowrap}
+  .ks-badge.ks-badge-kind{background:var(--blue-soft)}
+  .ks-correct-wrap{border:2px solid var(--tile-border);border-radius:14px;padding:14px;margin-top:14px}
+  .ks-correct-wrap h5{margin:0;font-size:17px;font-family:"Baloo 2"}
+  .ks-correct-wrap h5 .ks-word{font-family:"Noto Naskh Arabic",serif;font-size:22px;direction:rtl;unicode-bidi:isolate}
+  .ks-clip-warn{background:var(--tile);border:2px solid var(--tile-border);border-radius:14px;
+    padding:10px 14px;font-weight:800;font-size:14px;line-height:1.55;margin:12px 0 0}
+  .clue-badge{display:inline-flex;align-items:center;background:var(--green-soft);border:1.5px solid var(--card-border);
+    border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin:6px 0 0;line-height:1.5}
+  body.pack-rtl .clue-badge{font-family:"Nunito",sans-serif}
+  .depot-chip .depot-badge{font-family:"Nunito",sans-serif;font-size:11px;font-weight:800;opacity:.8;line-height:1.3;direction:ltr;unicode-bidi:isolate}
+
+  /* confetti */
+  .confetti-piece{position:fixed;top:-16px;z-index:60;border-radius:3px;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+
+  @media (prefers-reduced-motion: reduce){
+    .train-wrap{transition:none}
+    .departing .wheel,.departing .steam span,.confetti-piece{animation:none}
+  }
+  @media (max-width:560px){
+    .clue-emoji{width:76px;height:76px;font-size:50px}
+    .loco{width:84px}
+    .loco-body{height:64px}
+    .carriage-body{height:64px}
+    .clue-actions{margin-left:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="title-block">
+      <h1>Amu's <span class="world">Word</span> Builder (Shareable)</h1>
+      <p>Drag letters onto the train, build the word, and watch it chug away!</p>
+    </div>
+    <div class="controls">
+      <label class="pill" for="langSelect">
+        <span id="langLabel">Language</span>
+        <select id="langSelect" aria-label="Choose a language pack"></select>
+      </label>
+      <button class="icon-btn" id="langNameBtn" type="button" aria-label="Hear the name of the selected language" title="Hear the selected language's name">🔊</button>
+      <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="Toggle sound" title="Sound on / off">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Play mode">
+    <button class="tab active" id="tabGuided" type="button">🚂 Guided Trips</button>
+    <button class="tab" id="tabFree" type="button">🔨 Free Build</button>
+  </nav>
+
+  <!-- ============ GUIDED MODE ============ -->
+  <section id="guidedMode">
+    <div class="card">
+      <div class="clue-row">
+        <div class="clue-emoji" id="clueEmoji" aria-hidden="true">🐱</div>
+        <div class="clue-text">
+          <h2 id="clueTitle">What is this?</h2>
+          <p id="clueText">A furry pet that says meow</p>
+          <p class="clue-translit" id="clueTranslit" hidden></p>
+          <p class="clue-badge" id="clueBadge" hidden>✏️ Corrected by you</p>
+        </div>
+        <div class="clue-actions">
+          <button class="btn btn-ghost" id="hintBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+            Hint
+          </button>
+          <button class="btn btn-primary" id="sayWordBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+            Hear the word
+          </button>
+          <button class="btn btn-ghost" id="skipBtn" type="button">Skip →</button>
+        </div>
+      </div>
+      <div class="progress-line">Words built: <span id="guidedCount">0</span> &nbsp;·&nbsp; <span class="stars" id="starRow" aria-hidden="true"></span></div>
+    </div>
+
+    <div class="card station">
+      <div class="station-scene">
+        <div class="train-scroll">
+          <div class="train-wrap" id="guidedTrain"></div>
+        </div>
+        <div class="track" aria-hidden="true"><div class="track-ties"></div></div>
+        <div class="feedback" id="guidedFeedback" role="status" aria-live="polite"></div>
+        <div class="legend" aria-hidden="true">
+          <span class="legend-item"><span class="swatch blue"></span> <span class="legend-cons-text">Consonant carriage</span></span>
+          <span class="legend-item"><span class="swatch green"></span> <span class="legend-vowel-text">Vowel carriage</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tiles-head">
+        <h3>Letter tiles</h3>
+        <p>Drag a tile onto a carriage — or tap a tile, then tap a carriage.</p>
+      </div>
+      <div class="tiles" id="guidedTiles"></div>
+      <div class="free-actions">
+        <button class="btn btn-ghost" id="shuffleBtn" type="button">🔀 Shuffle tiles</button>
+        <button class="btn btn-ghost" id="clearBtn" type="button">↺ Clear train</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FREE BUILD MODE ============ -->
+  <section id="freeMode" hidden>
+    <div class="card">
+      <div class="clue-text">
+        <h2>Build any word you like</h2>
+        <p>Tap letters to add carriages to your train. Tap a carriage to take its letter back off. When your word is ready, send the train off!</p>
+      </div>
+    </div>
+
+    <div class="card station">
+      <div class="station-scene">
+        <div class="train-scroll">
+          <div class="train-wrap" id="freeTrain"></div>
+        </div>
+        <div class="track" aria-hidden="true"><div class="track-ties"></div></div>
+        <div class="free-word-preview" id="freePreview" aria-live="polite"></div>
+        <div class="free-translit" id="freeTranslit" hidden></div>
+        <div class="feedback" id="freeFeedback" role="status" aria-live="polite"></div>
+        <div class="legend" aria-hidden="true">
+          <span class="legend-item"><span class="swatch blue"></span> <span class="legend-cons-text">Consonant carriage</span></span>
+          <span class="legend-item"><span class="swatch green"></span> <span class="legend-vowel-text">Vowel carriage</span></span>
+        </div>
+        <div class="free-actions">
+          <button class="btn btn-ghost" id="freeSayBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+            Hear it
+          </button>
+          <button class="btn btn-ghost" id="freeClearBtn" type="button">↺ Clear train</button>
+          <button class="btn btn-accent" id="freeDepartBtn" type="button" disabled>Send the train off! 🚂</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tiles-head">
+        <h3>Letter shed</h3>
+        <p id="shedNote">Every letter, as many times as you need it.</p>
+      </div>
+      <div class="alphabet" id="alphabet"></div>
+    </div>
+  </section>
+
+  <!-- ============ DEPOT ============ -->
+  <section class="card" aria-labelledby="depotTitle">
+    <div class="depot-head">
+      <h3 id="depotTitle">🏭 Word Train Depot</h3>
+      <span class="depot-count" id="depotCount">0 words parked</span>
+    </div>
+    <div class="depot-list" id="depotList"></div>
+    <p class="depot-empty" id="depotEmpty">No trains yet — build a word and it will park here.</p>
+  </section>
+
+  <!-- ============ ADD YOUR OWN WORD ============ -->
+  <section class="card" id="genericAdd">
+    <details>
+      <summary>➕ Add your own word to this trip</summary>
+      <p class="add-note">Type a word (letters and vowel marks) and it joins the Guided Trips list for this visit. Pick an emoji picture clue for it, too.</p>
+      <div class="add-row">
+        <input type="text" id="customWord" maxlength="16" placeholder="e.g. PIZZA" autocomplete="off" aria-label="Your word" />
+        <input type="text" id="customEmoji" maxlength="4" placeholder="🍕" autocomplete="off" aria-label="Picture clue emoji" style="flex:0 1 90px;text-transform:none" />
+        <button class="btn btn-primary" id="addWordBtn" type="button">Add word</button>
+      </div>
+      <p class="add-note" id="addFeedback" role="status" aria-live="polite"></p>
+    </details>
+  </section>
+
+  <!-- ============ KASHMIRI WORD STUDIO ============
+       Shown only when کٲشُر is selected. Kashmiri central vowels
+       (ə, ə̄, ɨ), ɔ and secondary articulations cannot be said
+       correctly by the closest-voice recordings, so here the
+       learner adds the word, its spelling and transliteration,
+       and its pronunciation in their own voice. -->
+  <section class="card ks-studio" id="ksStudio" hidden aria-labelledby="ksStudioTitle">
+    <h3 id="ksStudioTitle">🎙️ Add a Kashmiri word in your own voice</h3>
+    <p class="ks-note">For words with Kashmiri's own sounds — the central vowels <strong>ə, ə̄, ɨ</strong>, <strong>ɔ</strong>, and palatalised or other secondary articulations — add the spelling, the Roman reading, and say the word yourself. Your recording is what the speaker buttons will play for that word, in Guided Trips, Free Build and the depot.</p>
+    <p class="ks-device-note">📌 Words you add, and corrections you make to built-in words, stay in the Kashmiri pack <strong>on this device, in this browser</strong> — they are saved here, not sent anywhere. They will still be here when you reopen the page on this device, but they do not travel to other phones or browsers, and clearing this browser's site data removes them.</p>
+
+    <form id="ksWordForm" novalidate>
+      <div class="ks-grid">
+        <div class="ks-field"><label for="ksSpelling">Spelling (Perso-Arabic script)</label>
+          <input type="text" id="ksSpelling" class="ks-spelling" maxlength="24" autocomplete="off" placeholder="مثلاً کٔشیر" aria-describedby="ksSpellingHelp" />
+          <small id="ksSpellingHelp">Write it fully, with vowel marks (اعراب) — including Kashmiri's own ◌ٔ (ə), ◌ٕ (ɨ), ◌ٟ (ɨː), ◌ٚ (short o/e), ◌ٖ (iː) and ◌ٗ (uː) — and Kashmiri letters أ ٲ إ ۄ ۆ ؤ ؠ ۍ ۓ where the word needs them. Each letter and mark becomes a carriage, with its Roman reading underneath. Tap a button below to insert a mark or letter at the cursor.</small>
+          <span class="ks-insert-row" id="ksSpellingInserts" aria-label="Insert a Kashmiri mark or letter"></span>
+        </div>
+        <div class="ks-field"><label for="ksTranslit">Roman transliteration</label>
+          <input type="text" id="ksTranslit" maxlength="40" autocomplete="off" placeholder="e.g. kəšīr" />
+          <small>Use ə, ə̄, ɨ, ɔ, ā, ī, ū, ē, ō, ṭ, ḍ, ṛ, š… exactly as the word is said. Tap a button below to insert a sign at the cursor.</small>
+          <span class="ks-insert-row" id="ksTranslitInserts" aria-label="Insert a transliteration sign"></span>
+        </div>
+        <label class="ks-field">Meaning / picture clue text
+          <input type="text" id="ksMeaning" maxlength="90" autocomplete="off" placeholder="e.g. Kashmir — our homeland" />
+          <small>Shown as the clue in Guided Trips.</small>
+        </label>
+        <label class="ks-field">Picture clue (emoji)
+          <input type="text" id="ksEmoji" maxlength="4" autocomplete="off" placeholder="🏔️" />
+          <small>One emoji for the clue card.</small>
+        </label>
+      </div>
+
+      <div class="ks-recorder">
+        <p><strong>Pronunciation — your voice.</strong> Record the word (a few seconds is plenty; recording stops by itself after 15 seconds), listen back, and re-record until it sounds right. No microphone, or the browser asks and you would rather not? Upload a short audio file instead.</p>
+        <div class="ks-rec-actions">
+          <button class="btn btn-accent" id="ksRecordBtn" type="button">● Record</button>
+          <button class="btn btn-ghost" id="ksStopBtn" type="button" hidden>■ Stop</button>
+          <label class="ks-upload">⬆ Upload audio
+            <input type="file" id="ksUpload" accept="audio/*" aria-label="Upload a pronunciation audio file" />
+          </label>
+          <audio id="ksPreview" controls hidden aria-label="Preview your recording"></audio>
+        </div>
+        <p class="ks-status" id="ksRecStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="ks-rec-actions" style="margin-top:14px">
+        <button class="btn btn-primary" id="ksSaveBtn" type="submit">Save word to the Kashmiri pack</button>
+        <button class="btn btn-ghost" id="ksCancelEditBtn" type="button" hidden>Cancel editing</button>
+      </div>
+      <p class="ks-status" id="ksFormStatus" role="status" aria-live="polite"></p>
+    </form>
+
+    <h4>✏️ Correct a built-in Kashmiri word</h4>
+    <p class="ks-note">If a word already in the pack is <strong>misspelled or mispronounced</strong> — a central vowel written or said wrongly, a secondary articulation missed — find it below and correct its spelling, Roman transliteration, meaning, picture clue and pronunciation. Your correction replaces the built-in word on this device everywhere: Guided Trips carriages are built from your spelling, Free Build recognises it, and it parks in the depot marked “corrected by you”. You can restore the original at any time, and remove your recording separately.</p>
+    <div class="ks-grid">
+      <div class="ks-field"><label for="ksBuiltinSearch">Search built-in words</label>
+        <input type="text" id="ksBuiltinSearch" autocomplete="off" placeholder="Search spelling, Roman reading or meaning…" aria-describedby="ksBuiltinCount" />
+        <small id="ksBuiltinCount"></small>
+      </div>
+    </div>
+    <ul class="ks-builtin-list" id="ksBuiltinList" aria-label="Built-in Kashmiri words"></ul>
+    <p class="ks-empty" id="ksBuiltinEmpty" hidden>No built-in word matches that search.</p>
+
+    <form id="ksCorrectForm" class="ks-correct-wrap" novalidate hidden aria-labelledby="ksCorrectTitle">
+      <h5 id="ksCorrectTitle">Correcting <span class="ks-word" id="ksCorrectOrigWord"></span> <span id="ksCorrectOrigMeta"></span></h5>
+      <p class="ks-note" id="ksCorrectState"></p>
+      <div class="ks-grid">
+        <div class="ks-field"><label for="ksCorrSpelling">Corrected spelling (Perso-Arabic script)</label>
+          <input type="text" id="ksCorrSpelling" class="ks-spelling" maxlength="24" autocomplete="off" aria-describedby="ksCorrSpellingHelp" />
+          <small id="ksCorrSpellingHelp">Write it fully, with vowel marks (اعراب) — including Kashmiri's own ◌ٔ (ə), ◌ٕ (ɨ), ◌ٟ (ɨː), ◌ٚ (short o/e), ◌ٖ (iː) and ◌ٗ (uː) — and Kashmiri letters أ ٲ إ ۄ ۆ ؤ ؠ ۍ ۓ. Each letter and mark becomes a carriage. Tap a button to insert a mark or letter at the cursor.</small>
+          <span class="ks-insert-row" id="ksCorrSpellingInserts" aria-label="Insert a Kashmiri mark or letter"></span>
+        </div>
+        <div class="ks-field"><label for="ksCorrTranslit">Corrected Roman transliteration</label>
+          <input type="text" id="ksCorrTranslit" maxlength="40" autocomplete="off" />
+          <small>Use ə, ə̄, ɨ, ɔ, ʰ, ʲ, ʷ, ā, ī, ū… exactly as the word is said. Tap a button to insert a sign at the cursor.</small>
+          <span class="ks-insert-row" id="ksCorrTranslitInserts" aria-label="Insert a transliteration sign"></span>
+        </div>
+        <div class="ks-field"><label for="ksCorrMeaning">Corrected meaning / picture clue text</label>
+          <input type="text" id="ksCorrMeaning" maxlength="90" autocomplete="off" />
+          <small id="ksCorrMeaningHelp">Shown as the clue in Guided Trips.</small>
+        </div>
+        <div class="ks-field"><label for="ksCorrEmoji">Corrected picture clue (emoji)</label>
+          <input type="text" id="ksCorrEmoji" maxlength="4" autocomplete="off" />
+          <small>One emoji for the clue card.</small>
+        </div>
+      </div>
+      <p class="ks-clip-warn" id="ksCorrClipWarn" hidden>⚠️ The spelling now differs from the built-in word, and there is no recording of yours for it yet — so the speaker will still play the built-in recording, which may not match your corrected spelling. Record it in your voice below to be sure it is said the Kashmiri way.</p>
+      <div class="ks-recorder">
+        <p><strong>Pronunciation — your voice.</strong> If the word is also mispronounced, record it correctly here (or upload a short audio file). Your recording replaces the built-in one on this device, and can be removed separately from the spelling correction.</p>
+        <div class="ks-rec-actions">
+          <button class="btn btn-accent" id="ksCorrRecordBtn" type="button">● Record correct pronunciation</button>
+          <button class="btn btn-ghost" id="ksCorrStopBtn" type="button" hidden>■ Stop</button>
+          <label class="ks-upload">⬆ Upload audio
+            <input type="file" id="ksCorrUpload" accept="audio/*" aria-label="Upload a correct pronunciation audio file" />
+          </label>
+          <audio id="ksCorrPreview" controls hidden aria-label="Preview your corrected recording"></audio>
+        </div>
+        <p class="ks-status" id="ksCorrRecStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="ks-rec-actions" style="margin-top:14px">
+        <button class="btn btn-primary" id="ksCorrSaveBtn" type="submit">Save correction</button>
+        <button class="btn btn-ghost" id="ksCorrRestoreBtn" type="button" hidden>Restore original</button>
+        <button class="btn btn-ghost" id="ksCorrRemoveRecBtn" type="button" hidden>Remove my recording</button>
+        <button class="btn btn-ghost" id="ksCorrCloseBtn" type="button">Close</button>
+      </div>
+      <p class="ks-status" id="ksCorrStatus" role="status" aria-live="polite"></p>
+    </form>
+
+    <h4>📚 Your Kashmiri words and corrections on this device</h4>
+    <p class="ks-note" id="ksStorageNote"></p>
+    <ul class="ks-manage" id="ksManageList"></ul>
+    <p class="ks-empty" id="ksManageEmpty">No words added or corrected yet — your first one will appear here, and join Guided Trips straight away.</p>
+  </section>
+
+  <footer>Amu's Word Builder · Choose a language from the dropdown menu above, build words like trains, and park them in the depot.</footer>
+</div>
+
+<audio id="clipPlayer" preload="auto" aria-hidden="true" style="display:none"></audio>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= Language packs =================
+     Add a new language by adding one entry here:
+     vowels, the speech language, and its word list.   */
+  var PACKS = {
+    en: {
+      label: "English",
+      lang: "en-US",
+      vowels: "AEIOU",
+      ui: { whatIs: "What is this?", lettersWord: "letters" },
+      words: [
+        { w:"CAT",   e:"🐱", c:"A furry pet that says meow" },
+        { w:"DOG",   e:"🐶", c:"A friendly pet that says woof" },
+        { w:"SUN",   e:"☀️", c:"It shines in the sky in the daytime" },
+        { w:"PIG",   e:"🐷", c:"A pink farm animal that says oink" },
+        { w:"COW",   e:"🐮", c:"A farm animal that gives milk" },
+        { w:"BEE",   e:"🐝", c:"A stripy insect that makes honey" },
+        { w:"EGG",   e:"🥚", c:"A hen lays this for breakfast" },
+        { w:"BUS",   e:"🚌", c:"Lots of children ride this to school" },
+        { w:"CAR",   e:"🚗", c:"It has four wheels and drives on roads" },
+        { w:"HAT",   e:"🎩", c:"You wear this on your head" },
+        { w:"BIRD",  e:"🐦", c:"It has wings and can fly" },
+        { w:"FISH",  e:"🐟", c:"It swims in the sea" },
+        { w:"CAKE",  e:"🎂", c:"A sweet treat with candles on your birthday" },
+        { w:"TREE",  e:"🌳", c:"It has leaves, branches and a trunk" },
+        { w:"STAR",  e:"⭐", c:"It twinkles in the night sky" },
+        { w:"MOON",  e:"🌙", c:"It glows in the sky at night" },
+        { w:"BOOK",  e:"📖", c:"You read stories in this" },
+        { w:"LION",  e:"🦁", c:"The king of the animals, with a big mane" },
+        { w:"BEAR",  e:"🐻", c:"A big furry animal that loves honey" },
+        { w:"FROG",  e:"🐸", c:"A green animal that hops and says ribbit" },
+        { w:"APPLE", e:"🍎", c:"A crunchy red or green fruit" },
+        { w:"HOUSE", e:"🏠", c:"A building where people live" },
+        { w:"TRAIN", e:"🚂", c:"It carries people along the tracks" },
+        { w:"FLOWER",e:"🌸", c:"It blooms in the garden and smells sweet" }
+      ]
+    },
+    es: {
+      label: "Español",
+      lang: "es-ES",
+      vowels: "AEIOUÁÉÍÓÚ",
+      ui: { whatIs: "¿Qué es esto?", lettersWord: "letras" },
+      words: [
+        { w:"SOL",   e:"☀️", c:"Brilla en el cielo durante el día" },
+        { w:"MAR",   e:"🌊", c:"Agua grande y salada con olas" },
+        { w:"PEZ",   e:"🐟", c:"Nada en el agua" },
+        { w:"OSO",   e:"🐻", c:"Un animal grande al que le gusta la miel" },
+        { w:"UVA",   e:"🍇", c:"Una fruta pequeña y redonda" },
+        { w:"GATO",  e:"🐱", c:"Una mascota peluda que dice miau" },
+        { w:"LUNA",  e:"🌙", c:"Brilla en el cielo por la noche" },
+        { w:"CASA",  e:"🏠", c:"Un edificio donde vive la gente" },
+        { w:"FLOR",  e:"🌸", c:"Crece en el jardín y huele muy bien" },
+        { w:"TREN",  e:"🚂", c:"Lleva gente por las vías" },
+        { w:"PERRO", e:"🐶", c:"Una mascota amiga que dice guau" },
+        { w:"LIBRO", e:"📖", c:"Lees historias en él" },
+        { w:"LEON",  e:"🦁", c:"El rey de los animales" },
+        { w:"ARBOL", e:"🌳", c:"Tiene hojas, ramas y un tronco" }
+      ]
+    },
+    ur: {
+      label: "اردو — Urdu",
+      lang: "ur-PK",
+      dir: "rtl",
+      // Urdu vowel letters (حروفِ علت) ride in green carriages, and
+      // so do the vowel diacritic marks (اعراب) — zabar َ, pesh ُ,
+      // zer ِ, jazm ْ, tashdeed ّ and tanwin ً ٌ ٍ — each as its own
+      // carriage, so short vowel sounds are built too, not just the
+      // consonant skeleton. Guided and dictionary words are fully
+      // vocalised: کِتَاب is built ک + ِ + ت + َ + ا + ب. Every other
+      // letter is a consonant (حرفِ صحیح) and rides in blue. The
+      // marks sit at the end of the shed, after the letters.
+      vowels: "اآویے\u064E\u064F\u0650\u0652\u0651\u064B\u064C\u064D",
+      alphabet: ["ا","آ","ب","پ","ت","ٹ","ث","ج","چ","ح","خ","د","ڈ","ذ","ر","ڑ","ز","ژ","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ک","گ","ل","م","ن","و","ہ","ھ","ء","ی","ے","\u064E","\u064F","\u0650","\u0652","\u0651","\u064B","\u064C","\u064D"],
+      // Roman transliteration shown under every Urdu letter (like the
+      // pinyin under Chinese characters), one clear value per letter:
+      // vowel letters (green) show their vowel sound — ا a, آ ā, و ū,
+      // ی ī, ے e — and consonants show their consonant sound, with a
+      // dot under retroflex letters (ٹ ṭ, ڈ ḍ, ڑ ṛ) so they are not
+      // confused with ت t, د d, ر r. Vowel marks show their sound
+      // (زبر a, پیش u, زیر i, tanwin an/un/in); jazm and tashdeed
+      // are named, since they give no vowel / double the letter.
+      charTranslit: {"ا":"a","آ":"ā","ب":"b","پ":"p","ت":"t","ٹ":"ṭ","ث":"s","ج":"j","چ":"ch","ح":"h","خ":"kh","د":"d","ڈ":"ḍ","ذ":"z","ر":"r","ڑ":"ṛ","ز":"z","ژ":"zh","س":"s","ش":"sh","ص":"s","ض":"z","ط":"t","ظ":"z","ع":"ʿ","غ":"gh","ف":"f","ق":"q","ک":"k","گ":"g","ل":"l","م":"m","ن":"n","و":"ū","ہ":"h","ھ":"h","ء":"ʾ","ی":"ī","ے":"e","ں":"ṅ","\u064E":"a","\u064F":"u","\u0650":"i","\u0652":"jazm","\u0651":"tashdīd","\u064B":"an","\u064C":"un","\u064D":"in"},
+      ui: {
+        whatIs: "یہ کیا ہے؟",
+        lettersWord: "حروف",
+        ownWord: "آپ کا اپنا لفظ!",
+        successMsg: "🎉 {word}! بہت خوب — ٹرین چل پڑی!",
+        tryMsg: "تقریباً! یہ {word} بنتا ہے — کوئی حرف بدلنے کے لیے گاڑی کو چھوئیں۔"
+      },
+      words: [
+        { w:"بِلّی",   k:"billi", t:"billī",   e:"🐱", c:"ایک پیاری پالتو جانور جو میاؤں میاؤں کہتی ہے" },
+        { w:"کُتّا",   k:"kutta", t:"kuttā",   e:"🐶", c:"ایک وفادار پالتو جانور جو بھونکتا ہے" },
+        { w:"سُورَج",  k:"sooraj", t:"sūraj",  e:"☀️", c:"دن میں آسمان میں چمکتا ہے" },
+        { w:"چَانْد",  k:"chaand", t:"chānd",  e:"🌙", c:"رات میں آسمان میں چمکتا ہے" },
+        { w:"پھُول",  k:"phool", t:"phūl",   e:"🌸", c:"باغ میں کھلتا ہے اور خوشبودار ہوتا ہے" },
+        { w:"کِتَاب",  k:"kitaab", t:"kitāb",  e:"📖", c:"اس میں کہانیاں پڑھتے ہیں" },
+        { w:"گھَر",   k:"ghar", t:"ghar",    e:"🏠", c:"وہ جگہ جہاں ہم رہتے ہیں" },
+        { w:"مَچھلِی", k:"machhli", t:"machhlī", e:"🐟", c:"پانی میں تیرتی ہے" },
+        { w:"پَرِندَہ", k:"parinda", t:"parindā", e:"🐦", c:"اس کے پر ہوتے ہیں اور یہ اڑ سکتا ہے" },
+        { w:"سیب",   k:"saib", t:"seb",    e:"🍎", c:"ایک سرخ یا ہرا پھل" },
+        { w:"اَنڈَا",  k:"anda", t:"aṇḍā",    e:"🥚", c:"مرغی یہ دیتی ہے" },
+        { w:"گَاڑِی",  k:"gaari", t:"gāṛī",   e:"🚗", c:"اس کے چار پہیے ہوتے ہیں اور یہ سڑک پر چلتی ہے" },
+        { w:"دَرَخْت",  k:"darakht", t:"darakht", e:"🌳", c:"اس کے پتے، شاخیں اور تنا ہوتا ہے" },
+        { w:"شیر",   k:"sher", t:"sher",    e:"🦁", c:"جنگل کا بادشاہ" },
+        { w:"تِتْلِی",  k:"titli", t:"titlī",   e:"🦋", c:"رنگ برنگے پروں والی، پھولوں پر بیٹھتی ہے" },
+        { w:"ہَاتھِی", k:"haathi", t:"hāthī",  e:"🐘", c:"بہت بڑا جانور جس کی لمبی سونڈ ہوتی ہے" }
+      ],
+      // Extra everyday words with recordings, recognised when a learner
+      // builds them in Free Build or taps them in the Depot (they are not
+      // Guided Trips stops). سلام is the sound-on greeting.
+      dictionary: [
+        { w:"آم", k:"aam", t:"ām" },
+        { w:"پَانِی", k:"paani", t:"pānī" },
+        { w:"دُودھ", k:"doodh", t:"dūdh" },
+        { w:"مَکَان", k:"makaan", t:"makān" },
+        { w:"بَس", k:"bas", t:"bas" },
+        { w:"کیلَا", k:"kela", t:"kelā" },
+        { w:"دِن", k:"din", t:"din" },
+        { w:"رَات", k:"raat", t:"rāt" },
+        { w:"نَاک", k:"naak", t:"nāk" },
+        { w:"ہَاتھ", k:"haath", t:"hāth" },
+        { w:"مَاں", k:"maan", t:"māṅ" },
+        { w:"سْکُول", k:"school", t:"skūl" },
+        { w:"سَلَام", k:"salaam", t:"salām" }
+      ]
+    },
+    zh: {
+      label: "中文 — Chinese",
+      lang: "zh-CN",
+      // Chinese has no consonant / vowel letters: every carriage holds
+      // one character (字). Carriages alternate blue, green, blue,
+      // green so young builders can see each character clearly and
+      // count them: blue = 1st, 3rd, 5th… character, green = 2nd,
+      // 4th, 6th… character. That is what the legend says in zh mode.
+      vowels: "",
+      alphabet: ["太","阳","月","亮","苹","果","学","校","朋","友","小","猫","狗","大","象","熊","飞","机","火","车","汽","鸟","树","金","鱼","书","包","人","山","水","天","手","眼","耳","心","爱","妈","爸","老","师","中","国","文","生","你","好","雨","花","马","星","海","家","谢","云"],
+      charPinyin: {"太":"tài","阳":"yáng","月":"yuè","亮":"liàng","苹":"píng","果":"guǒ","学":"xué","校":"xiào","朋":"péng","友":"yǒu","小":"xiǎo","猫":"māo","狗":"gǒu","大":"dà","象":"xiàng","熊":"xióng","飞":"fēi","机":"jī","火":"huǒ","车":"chē","汽":"qì","鸟":"niǎo","树":"shù","金":"jīn","鱼":"yú","书":"shū","包":"bāo","人":"rén","山":"shān","水":"shuǐ","天":"tiān","手":"shǒu","眼":"yǎn","耳":"ěr","心":"xīn","爱":"ài","妈":"mā","爸":"bà","老":"lǎo","师":"shī","中":"zhōng","国":"guó","文":"wén","生":"shēng","你":"nǐ","好":"hǎo","雨":"yǔ","花":"huā","马":"mǎ","星":"xīng","海":"hǎi","家":"jiā","谢":"xiè","云":"yún"},
+      ui: {
+        whatIs: "这是什么？",
+        lettersWord: "个字",
+        ownWord: "你自己的词！Your very own word!",
+        successMsg: "🎉 {word}! 太棒了 — 火车出发了!",
+        tryMsg: "差一点点! That spells {word} — tap a carriage to swap a character."
+      },
+      words: [
+        { w:"太阳", k:"taiyang",  p:"tài yáng",  e:"☀️", c:"tài yáng · It shines in the sky in the daytime" },
+        { w:"月亮", k:"yueliang", p:"yuè liang", e:"🌙", c:"yuè liang · It glows in the sky at night" },
+        { w:"苹果", k:"pingguo",  p:"píng guǒ",  e:"🍎", c:"píng guǒ · A crunchy red or green fruit" },
+        { w:"学校", k:"xuexiao",  p:"xué xiào",  e:"🏫", c:"xué xiào · The place where you go to learn" },
+        { w:"朋友", k:"pengyou",  p:"péng yǒu",  e:"🧑‍🤝‍🧑", c:"péng yǒu · Someone you like to play with" },
+        { w:"小猫", k:"xiaomao",  p:"xiǎo māo",  e:"🐱", c:"xiǎo māo · A furry pet that says meow" },
+        { w:"小狗", k:"xiaogou",  p:"xiǎo gǒu",  e:"🐶", c:"xiǎo gǒu · A friendly pet that says woof" },
+        { w:"大象", k:"daxiang",  p:"dà xiàng",  e:"🐘", c:"dà xiàng · A huge animal with a long trunk" },
+        { w:"熊猫", k:"xiongmao", p:"xióng māo", e:"🐼", c:"xióng māo · A black-and-white bear that loves bamboo" },
+        { w:"火车", k:"huoche",   p:"huǒ chē",   e:"🚂", c:"huǒ chē · It carries people along the tracks" },
+        { w:"汽车", k:"qiche",    p:"qì chē",    e:"🚗", c:"qì chē · It has four wheels and drives on roads" },
+        { w:"飞机", k:"feiji",    p:"fēi jī",    e:"✈️", c:"fēi jī · It flies high in the sky" },
+        { w:"小鸟", k:"xiaoniao", p:"xiǎo niǎo", e:"🐦", c:"xiǎo niǎo · It has wings and can fly" },
+        { w:"大树", k:"dashu",    p:"dà shù",    e:"🌳", c:"dà shù · It has leaves, branches and a trunk" },
+        { w:"金鱼", k:"jinyu",    p:"jīn yú",    e:"🐠", c:"jīn yú · A shiny orange fish that swims" },
+        { w:"书包", k:"shubao",   p:"shū bāo",   e:"🎒", c:"shū bāo · You carry your books in it" }
+      ],
+      // Extra everyday words with recordings, recognised when a learner
+      // builds them in Free Build or taps them in the Depot.
+      dictionary: [
+        { w:"你好", k:"nihao" },
+        { w:"妈妈", k:"mama" },
+        { w:"爸爸", k:"baba" },
+        { w:"老师", k:"laoshi" },
+        { w:"中国", k:"zhongguo" },
+        { w:"中文", k:"zhongwen" },
+        { w:"学生", k:"xuesheng" },
+        { w:"爱心", k:"aixin" },
+        { w:"谢谢", k:"xiexie" },
+        { w:"大海", k:"dahai" }
+      ]
+    },
+    hi: {
+      label: "हिन्दी — Hindi",
+      lang: "hi-IN",
+      // Hindi is built letter by letter (वर्ण): consonants (व्यंजन)
+      // ride in blue carriages, independent vowels (स्वर) and vowel
+      // signs (मात्राएँ) ride in green. A matra never stands alone in
+      // real writing, so its tile shows it on the dotted circle —
+      // ◌ा, ◌ि, ◌ी — exactly how matras are taught; once the letters
+      // are on the train they join into the proper word (क + ि = कि).
+      // The shed below is the वर्णमाला in traditional order: स्वर,
+      // मात्राएँ और चिह्न, व्यंजन, then क्ष त्र ज्ञ.
+      vowels: "अआइईउऊऋएऐओऔािीुूृेैोौंँः",
+      alphabet: ["अ","आ","इ","ई","उ","ऊ","ऋ","ए","ऐ","ओ","औ","ा","ि","ी","ु","ू","ृ","े","ै","ो","ौ","ं","ँ","ः","्","क","ख","ग","घ","ङ","च","छ","ज","झ","ञ","ट","ठ","ड","ढ","ण","त","थ","द","ध","न","प","फ","ब","भ","म","य","र","ल","व","श","ष","स","ह","क्ष","त्र","ज्ञ"],
+      // Roman transliteration shown under every Hindi letter (like the
+      // pinyin under Chinese characters), one clear value per letter:
+      // consonants include their built-in "a" (क ka, ख kha), long
+      // vowels carry a line above (आ ā, ई ī, ऊ ū, and the matras
+      // ◌ा ā, ◌ी ī, ◌ू ū), and a dot below marks retroflex letters
+      // (ट ṭa, ड ḍa, ण ṇa) so they are not confused with त ta, द da, न na.
+      charTranslit: {"अ":"a","आ":"ā","इ":"i","ई":"ī","उ":"u","ऊ":"ū","ऋ":"ri","ए":"e","ऐ":"ai","ओ":"o","औ":"au","ा":"ā","ि":"i","ी":"ī","ु":"u","ू":"ū","ृ":"ri","े":"e","ै":"ai","ो":"o","ौ":"au","ं":"ṃ","ँ":"ã","ः":"ḥ","्":"halant","क":"ka","ख":"kha","ग":"ga","घ":"gha","ङ":"ṅa","च":"cha","छ":"chha","ज":"ja","झ":"jha","ञ":"ña","ट":"ṭa","ठ":"ṭha","ड":"ḍa","ढ":"ḍha","ण":"ṇa","त":"ta","थ":"tha","द":"da","ध":"dha","न":"na","प":"pa","फ":"pha","ब":"ba","भ":"bha","म":"ma","य":"ya","र":"ra","ल":"la","व":"va","श":"śa","ष":"ṣa","स":"sa","ह":"ha","क्ष":"ksha","त्र":"tra","ज्ञ":"gya","़":"nukta"},
+      ui: {
+        whatIs: "यह क्या है?",
+        lettersWord: "अक्षर",
+        ownWord: "आपका अपना शब्द!",
+        successMsg: "🎉 {word}! बहुत बढ़िया — ट्रेन चल पड़ी!",
+        tryMsg: "लगभग! यह {word} बनता है — कोई अक्षर बदलने के लिए डिब्बे को छुएँ।"
+      },
+      words: [
+        { w:"आम",    k:"aam", t:"ām",     e:"🥭", c:"एक मीठा पीला फल, जो गर्मियों में आता है" },
+        { w:"सेब",   k:"seb", t:"seb",     e:"🍎", c:"एक लाल या हरा फल" },
+        { w:"केला",  k:"kela", t:"kelā",    e:"🍌", c:"एक लंबा पीला फल" },
+        { w:"पानी",  k:"paani", t:"pānī",   e:"💧", c:"हम इसे पीते हैं, यह नदी में बहता है" },
+        { w:"दूध",   k:"doodh", t:"dūdh",   e:"🥛", c:"गाय हमें यह सफ़ेद पेय देती है" },
+        { w:"रोटी",  k:"roti", t:"roṭī",    e:"🫓", c:"हम इसे खाने के साथ खाते हैं" },
+        { w:"किताब", k:"kitaab", t:"kitāb",  e:"📖", c:"हम इसमें कहानियाँ पढ़ते हैं" },
+        { w:"घर",    k:"ghar", t:"ghar",    e:"🏠", c:"वह जगह जहाँ हम रहते हैं" },
+        { w:"सूरज",  k:"sooraj", t:"sūraj",  e:"☀️", c:"यह दिन में आसमान में चमकता है" },
+        { w:"चाँद",  k:"chaand", t:"chānd",  e:"🌙", c:"यह रात में आसमान में चमकता है" },
+        { w:"फूल",   k:"phool", t:"phūl",   e:"🌸", c:"यह बाग़ में खिलता है और महकता है" },
+        { w:"मछली",  k:"machhli", t:"machhlī", e:"🐟", c:"यह पानी में तैरती है" },
+        { w:"हाथी",  k:"haathi", t:"hāthī",  e:"🐘", c:"बहुत बड़ा जानवर, जिसकी लंबी सूंड होती है" },
+        { w:"गाय",   k:"gaay", t:"gāy",    e:"🐮", c:"यह खेत में रहती है और हमें दूध देती है" },
+        { w:"तारा",  k:"taara", t:"tārā",   e:"⭐", c:"यह रात में आसमान में टिमटिमाता है" },
+        { w:"माँ",   k:"maa", t:"mā̃",     e:"🤱", c:"वह हमें बहुत प्यार करती हैं" }
+      ],
+      // Extra everyday words with recordings, recognised when a learner
+      // builds them in Free Build or taps them in the Depot.
+      dictionary: [
+        { w:"नमस्ते", k:"namaste", t:"namaste" },
+        { w:"चाय",   k:"chaay", t:"chāy" },
+        { w:"दिन",   k:"din", t:"din" },
+        { w:"रात",   k:"raat", t:"rāt" },
+        { w:"हाथ",   k:"haath", t:"hāth" },
+        { w:"कमल",   k:"kamal", t:"kamal" },
+        { w:"मोर",   k:"mor", t:"mor" },
+        { w:"दोस्त", k:"dost", t:"dost" }
+      ]
+    },
+    ar: {
+      label: "العربية — Arabic",
+      lang: "ar",
+      dir: "rtl",
+      // Arabic long-vowel letters (حروف المد: ا و ي, plus ى and آ) ride
+      // in green carriages, and so do the vowel diacritic marks
+      // (التشكيل) — fatha َ, damma ُ, kasra ِ, sukun ْ, shadda ّ and
+      // tanwin ً ٌ ٍ — each as its own carriage, so short vowel
+      // sounds are built too, not just the consonant skeleton.
+      // Guided and dictionary words are fully vocalised: كِتَاب is
+      // built ك + ِ + ت + َ + ا + ب. Every other letter is a
+      // consonant (حرف صحيح) and rides in blue. The shed is the
+      // 28-letter alphabet in traditional order, then ة ى, the hamza
+      // forms أ إ آ ء ئ ؤ that everyday words need, then the marks.
+      vowels: "اويىآ\u064E\u064F\u0650\u0652\u0651\u064B\u064C\u064D",
+      alphabet: ["ا","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي","ة","ى","أ","إ","آ","ء","ئ","ؤ","\u064E","\u064F","\u0650","\u0652","\u0651","\u064B","\u064C","\u064D"],
+      // Roman transliteration under every Arabic letter, as with
+      // Hindi/Urdu: long vowels carry a line above (ا ā, و ū, ي ī),
+      // and a dot below marks the heavy letters (ح ḥ, ص ṣ, ض ḍ,
+      // ط ṭ, ظ ẓ) so they are not confused with ه h, س s, د d, ت t, ذ dh.
+      charTranslit: {"ا":"ā","ب":"b","ت":"t","ث":"th","ج":"j","ح":"ḥ","خ":"kh","د":"d","ذ":"dh","ر":"r","ز":"z","س":"s","ش":"sh","ص":"ṣ","ض":"ḍ","ط":"ṭ","ظ":"ẓ","ع":"ʿ","غ":"gh","ف":"f","ق":"q","ك":"k","ل":"l","م":"m","ن":"n","ه":"h","و":"ū","ي":"ī","ة":"a","ى":"ā","أ":"a","إ":"i","آ":"ā","ء":"ʾ","ئ":"i","ؤ":"u","\u064E":"a","\u064F":"u","\u0650":"i","\u0652":"sukūn","\u0651":"shadda","\u064B":"an","\u064C":"un","\u064D":"in"},
+      ui: {
+        whatIs: "ما هذا؟",
+        lettersWord: "حروف",
+        ownWord: "كلمتك الخاصة!",
+        successMsg: "🎉 {word}! أحسنت — انطلق القطار!",
+        tryMsg: "قريب! هذه {word} — المس عربة لتبديل حرف."
+      },
+      words: [
+        { w:"شَمْس",   k:"shams", t:"shams",    e:"☀️", c:"يضيء في السماء في النهار" },
+        { w:"قَمَر",   k:"qamar", t:"qamar",    e:"🌙", c:"يضيء في السماء في الليل" },
+        { w:"بَاب",   k:"baab", t:"bāb",       e:"🚪", c:"نفتحه لندخل إلى البيت" },
+        { w:"كِتَاب",  k:"kitaab", t:"kitāb",   e:"📖", c:"نقرأ فيه القصص" },
+        { w:"قَلَم",   k:"qalam", t:"qalam",    e:"✏️", c:"نكتب ونرسم به" },
+        { w:"سَمَك",   k:"samak", t:"samak",    e:"🐟", c:"يسبح في الماء" },
+        { w:"شَجَرَة",  k:"shajara", t:"shajara", e:"🌳", c:"لها أوراق وأغصان" },
+        { w:"تُفَّاحَة", k:"tuffaaha", t:"tuffāḥa", e:"🍎", c:"فاكهة حمراء أو خضراء" },
+        { w:"سَيَّارَة", k:"sayyaara", t:"sayyāra", e:"🚗", c:"لها أربع عجلات وتمشي على الطريق" },
+        { w:"بَيْت",   k:"bayt", t:"bayt",      e:"🏠", c:"مكان نسكن فيه" },
+        { w:"كَلْب",   k:"kalb", t:"kalb",      e:"🐶", c:"حيوان وفي ينبح" },
+        { w:"قِطّ",    k:"qitt", t:"qiṭṭ",      e:"🐱", c:"حيوان صغير يقول مياو" },
+        { w:"حِصَان",  k:"hisaan", t:"ḥiṣān",   e:"🐴", c:"حيوان كبير يجري بسرعة" },
+        { w:"فِيل",   k:"fiil", t:"fīl",       e:"🐘", c:"حيوان ضخم له خرطوم طويل" },
+        { w:"نَجْم",   k:"najm", t:"najm",      e:"⭐", c:"يلمع في سماء الليل" },
+        { w:"بَحْر",   k:"bahr", t:"baḥr",      e:"🌊", c:"ماء كبير مالح فيه أمواج" },
+        { w:"مَدْرَسَة", k:"madrasa", t:"madrasa", e:"🏫", c:"مكان نذهب إليه لنتعلم" },
+        { w:"قِطَار",  k:"qitaar", t:"qiṭār",   e:"🚂", c:"يحمل الناس على السكة" },
+        { w:"وَرْدَة",  k:"warda", t:"warda",    e:"🌸", c:"تزهر في الحديقة ورائحتها جميلة" },
+        { w:"مَاء",   k:"maa", t:"māʾ",        e:"💧", c:"نشربه كل يوم" }
+      ],
+      // Extra everyday words with recordings, recognised when a learner
+      // builds them in Free Build or taps them in the Depot.
+      dictionary: [
+        { w:"سَلَام", k:"salaam", t:"salām" },
+        { w:"حَلِيب", k:"haliib", t:"ḥalīb" },
+        { w:"خُبْز",  k:"khubz", t:"khubz" },
+        { w:"أَسَد",  k:"asad", t:"asad" },
+        { w:"أَرْنَب", k:"arnab", t:"arnab" },
+        { w:"طَائِر", k:"taa-ir", t:"ṭāʾir" },
+        { w:"يَد",   k:"yad", t:"yad" },
+        { w:"عَيْن",  k:"ayn", t:"ʿayn" },
+        { w:"قَلْب",  k:"qalb", t:"qalb" },
+        { w:"صَدِيق", k:"sadiiq", t:"ṣadīq" },
+        { w:"يَوْم",  k:"yawm", t:"yawm" },
+        { w:"لَيْل",  k:"layl", t:"layl" }
+      ]
+    },
+    ks: {
+      label: "کٲشُر — Kashmiri",
+      lang: "ks",
+      dir: "rtl",
+      // Kashmiri (کٲشُر, Koshur) in the Perso-Arabic script used in
+      // Jammu & Kashmir. Vowel letters ride in green carriages —
+      // including Kashmiri's own أ ٲ إ ۄ ۆ ؤ ۍ ۓ alongside ا آ و ی ے,
+      // which write Kashmiri's extra vowel sounds — and so do the
+      // vowel diacritic marks (اعراب), each as its own carriage, so
+      // every vowel sound is built, not just the consonant skeleton:
+      // zabar َ, pesh ُ, zer ِ, jazm ْ, tashdeed ّ and tanwin ً ٌ ٍ,
+      // plus Kashmiri's own marks — hamza above ٔ (ə), hamza below
+      // ٕ (ɨ), wavy hamza below ٟ (ɨː), small v above ٚ (short o
+      // on و, short e on ی/ے), subscript alef ٖ (iː, on ی) and
+      // inverted damma ٗ (uː, on و). Word-initial ə is أ and
+      // word-initial ɨ is إ. ؠ (Kashmiri yeh) marks palatalisation
+      // (ʲ) and also rides in green, as a secondary articulation.
+      // Guided and dictionary words are vocalised (کِتَاب is built
+      // ک + ِ + ت + َ + ا + ب); words whose vowels are already vowel
+      // letters (دۄد, کۄر, دوست) need no mark. Consonants ride in
+      // blue. The shed follows the familiar Urdu order, Kashmiri
+      // vowel letters beside their kin, marks last; أ and Kashmiri's
+      // own marks sit at the very end so every earlier letter keeps
+      // the index its recorded clip is filed under.
+      vowels: "اأٲآإوۄۆؤیۍےۓؠ\u064E\u064F\u0650\u0652\u0651\u064B\u064C\u064D\u0654\u0655\u065F\u065A\u0656\u0657",
+      alphabet: ["ا","ٲ","آ","إ","ب","پ","ت","ٹ","ث","ج","چ","ح","خ","د","ڈ","ذ","ر","ڑ","ز","ژ","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ک","گ","ل","م","ن","ں","و","ۄ","ۆ","ؤ","ہ","ھ","ء","ی","ۍ","ے","ۓ","\u064E","\u064F","\u0650","\u0652","\u0651","\u064B","\u064C","\u064D","ؠ","أ","\u0654","\u0655","\u065F","\u065A","\u0656","\u0657"],
+      // Roman transliteration under every Kashmiri letter and mark,
+      // as with Hindi/Urdu, checked against Kashmiri orthography:
+      // ٲ is the long central vowel əː (as in کٲشُر itself), not ā;
+      // إ is word-initial ɨ, not i; ۄ is ɔ, not o (ۆ, kept in the
+      // shed, is the older spelling of short o, وٚ in current
+      // guidance); ژ is the affricate ts in Kashmiri, not Persian
+      // zh; ؠ shows palatalisation ʲ. Kashmiri's own marks read
+      // ٔ ə, ٕ ɨ, ٟ ɨː, ٚ o/e (short o on و, short e on ی/ے),
+      // ٖ iː and ٗ uː. A dot below marks retroflex ٹ ṭ, ڈ ḍ, ڑ ṛ
+      // so they are not confused with ت t, د d, ر r.
+      charTranslit: {"ا":"a","أ":"ə","ٲ":"əː","آ":"ā","إ":"ɨ","ب":"b","پ":"p","ت":"t","ٹ":"ṭ","ث":"s","ج":"j","چ":"ch","ح":"h","خ":"kh","د":"d","ڈ":"ḍ","ذ":"z","ر":"r","ڑ":"ṛ","ز":"z","ژ":"ts","س":"s","ش":"sh","ص":"s","ض":"z","ط":"t","ظ":"z","ع":"ʿ","غ":"gh","ف":"f","ق":"q","ک":"k","گ":"g","ل":"l","م":"m","ن":"n","ں":"ṅ","و":"u","ۄ":"ɔ","ۆ":"o","ؤ":"ō","ہ":"h","ھ":"h","ء":"ʾ","ی":"ī","ۍ":"ɨ","ے":"e","ۓ":"ē","ؠ":"ʲ","\u064E":"a","\u064F":"u","\u0650":"i","\u0652":"jazm","\u0651":"tashdīd","\u064B":"an","\u064C":"un","\u064D":"in","\u0654":"ə","\u0655":"ɨ","\u065F":"ɨː","\u065A":"o/e","\u0656":"iː","\u0657":"uː"},
+      ui: {
+        whatIs: "یہ کیا چھ؟",
+        lettersWord: "حروف",
+        ownWord: "Your very own word!",
+        successMsg: "🎉 {word}! شاباش — the train is off!",
+        tryMsg: "Nearly! That spells {word} — tap a carriage to swap a letter."
+      },
+      words: [
+        { w:"زُون",    k:"zuun", t:"zūn",      e:"🌙", c:"It glows in the sky at night" },
+        { w:"آفْتَاب",  k:"aaftaab", t:"āftāb",  e:"☀️", c:"It shines in the sky in the daytime" },
+        { w:"کِتَاب",   k:"kitaab", t:"kitāb",   e:"📖", c:"You read stories in this" },
+        { w:"قَلَم",    k:"qalam", t:"qalam",    e:"✏️", c:"You write and draw with this" },
+        { w:"گُل",     k:"gul", t:"gul",        e:"🌸", c:"It blooms in the garden and smells sweet" },
+        { w:"بَاغ",    k:"baagh", t:"bāgh",     e:"🌳", c:"A garden with trees and flowers" },
+        { w:"نَاو",    k:"naav", t:"nāv",       e:"⛵", c:"It sails on the water" },
+        { w:"ہُون",    k:"huun", t:"hūn",       e:"🐶", c:"A friendly animal that barks" },
+        { w:"دۄد",    k:"dod", t:"dod",        e:"🥛", c:"A white drink that a cow gives us" },
+        { w:"کۄر",    k:"kor", t:"kor",        e:"👧", c:"A young girl" },
+        { w:"مَاج",    k:"maaj", t:"māj",       e:"🤱", c:"Mother — she loves and looks after us" },
+        { w:"شَہَر",    k:"shahar", t:"shahar",  e:"🏙️", c:"A big place with many houses and streets" },
+        { w:"رَاتھ",   k:"raath", t:"rāth",     e:"🌃", c:"The dark part of the day, when we sleep" },
+        { w:"دوہ",    k:"doh", t:"dōh",        e:"🌅", c:"The bright part of the day, when we play" },
+        { w:"گَاو",    k:"gaav", t:"gāv",       e:"🐮", c:"A farm animal that gives milk" },
+        { w:"کُکُر",    k:"kukur", t:"kukur",    e:"🐓", c:"A bird that crows in the morning" },
+        { w:"پھَل",    k:"phal", t:"phal",      e:"🍎", c:"Fruit that grows on trees" },
+        { w:"مَکَان",   k:"makaan", t:"makān",   e:"🏠", c:"A building where people live" }
+      ],
+      // Extra everyday words with recordings, recognised when a learner
+      // builds them in Free Build or taps them in the Depot.
+      dictionary: [
+        { w:"سَلَام",   k:"salaam", t:"salām" },
+        { w:"دوست",   k:"dost", t:"dost" },
+        { w:"اَٹھ",    k:"ath", t:"ath" },
+        { w:"اَکھ",    k:"akh", t:"akh" },
+        { w:"دِل",     k:"dil", t:"dil" },
+        { w:"نَس",     k:"nas", t:"nas" },
+        { w:"کَان",    k:"kaan", t:"kān" },
+        { w:"مۄکھ",   k:"mokh", t:"mokh" },
+        { w:"اَمْب",    k:"amb", t:"amb" },
+        { w:"چُونٹھ",  k:"tsuunt", t:"tsūnṭh" }
+      ]
+    }
+
+  };
+
+  /* ================= State (this visit only) ================= */
+  var state = {
+    lang: "en",
+    mode: "guided",
+    sound: true,
+    current: null,        // current guided word object
+    slots: [],            // [{letter, tileId} | null]
+    tiles: [],            // [{id, letter, used}]
+    selectedTileId: null,
+    busy: false,
+    guidedBuilt: 0,
+    lastWord: null,
+    freeLetters: [],      // [letter,...]
+    freeBusy: false,
+    depot: []             // [{word, lang}]
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var els = {
+    langSelect: $("langSelect"), soundToggle: $("soundToggle"),
+    tabGuided: $("tabGuided"), tabFree: $("tabFree"),
+    guidedMode: $("guidedMode"), freeMode: $("freeMode"),
+    clueEmoji: $("clueEmoji"), clueTitle: $("clueTitle"), clueText: $("clueText"), clueTranslit: $("clueTranslit"), clueBadge: $("clueBadge"),
+    guidedCount: $("guidedCount"), starRow: $("starRow"),
+    guidedTrain: $("guidedTrain"), guidedTiles: $("guidedTiles"),
+    guidedFeedback: $("guidedFeedback"),
+    freeTrain: $("freeTrain"), freePreview: $("freePreview"), freeTranslit: $("freeTranslit"), freeFeedback: $("freeFeedback"),
+    freeDepartBtn: $("freeDepartBtn"), alphabet: $("alphabet"),
+    depotList: $("depotList"), depotEmpty: $("depotEmpty"), depotCount: $("depotCount")
+  };
+
+  function pack(){ return PACKS[state.lang]; }
+  function isVowel(ch){
+    if (pack().vowels.indexOf(ch.toUpperCase()) !== -1) return true;
+    // Extra Perso-Arabic combining marks a learner may use for
+    // Kashmiri secondary articulations (e.g. ٴ ۤ) are vowel-side
+    // marks too, so they ride in green carriages like the اعراب.
+    if (pack().dir === "rtl" && ch){
+      var cp = ch.codePointAt(0);
+      if ((cp >= 0x064B && cp <= 0x065F) || cp === 0x0670 || (cp >= 0x06D6 && cp <= 0x06ED)) return true;
+    }
+    return false;
+  }
+  function isZh(){ return state.lang === "zh"; }
+  function isHi(){ return state.lang === "hi"; }
+  // Devanagari vowel signs (मात्राएँ), अनुस्वार, चंद्रबिंदु, विसर्ग,
+  // नुक्ता and हलंत are combining marks: on their own tile they are
+  // shown on the dotted circle (◌ि, ◌ा) so they stay readable.
+  function isCombiningHi(ch){
+    if (!ch) return false;
+    var cp = ch.codePointAt(0);
+    return cp === 0x0901 || cp === 0x0902 || cp === 0x0903 || cp === 0x093C || (cp >= 0x093E && cp <= 0x094F) || (cp >= 0x0962 && cp <= 0x0963);
+  }
+  // Perso-Arabic vowel diacritics (اعراب / التشكيل): fatha/zabar,
+  // damma/pesh, kasra/zer, sukun/jazm, shadda/tashdeed and the three
+  // tanwin marks. Each is a combining mark, so on its own tile or
+  // carriage it is shown on the dotted circle (◌َ ◌ِ ◌ُ), exactly
+  // how Hindi matras are shown; on the train the marks join the
+  // letters into the fully vocalised word (ك + ِ + ت + َ + ا + ب).
+  var DIACRITIC_KEYS = {"\u064E":"fatha","\u064F":"damma","\u0650":"kasra","\u0652":"sukun","\u0651":"shadda","\u064B":"fathatan","\u064C":"dammatan","\u064D":"kasratan"};
+  // Kashmiri's own vowel marks, which Urdu and Arabic do not use:
+  // hamza above ٔ (ə), hamza below ٕ (ɨ), wavy hamza below ٟ (ɨː),
+  // small v above ٚ (short o/e), subscript alef ٖ (iː, on ی) and
+  // inverted damma ٗ (uː, on و). They get the same green carriage,
+  // dotted-circle display, Roman reading and recorded clip as the
+  // shared اعراب — in the Kashmiri pack only, so the Urdu and
+  // Arabic sheds and clips are untouched.
+  var KS_MARK_KEYS = {"\u0654":"hamza-above","\u0655":"hamza-below","\u065F":"wavy-hamza-below","\u065A":"small-v-above","\u0656":"subscript-alef","\u0657":"inverted-damma"};
+  function isDiacritic(ch){ return !!DIACRITIC_KEYS[ch] || (state.lang === "ks" && !!KS_MARK_KEYS[ch]); }
+  function markName(ch){
+    var names = state.lang === "ar"
+      ? {"\u064E":"fatha","\u064F":"damma","\u0650":"kasra","\u0652":"sukun","\u0651":"shadda","\u064B":"tanwin fatha","\u064C":"tanwin damma","\u064D":"tanwin kasra"}
+      : {"\u064E":"zabar","\u064F":"pesh","\u0650":"zer","\u0652":"jazm","\u0651":"tashdeed","\u064B":"do-zabar (tanwin)","\u064C":"do-pesh (tanwin)","\u064D":"do-zer (tanwin)",
+         "\u0654":"amālü (ə)","\u0655":"sāyi (ɨ)","\u065F":"sāyi mad (ɨː)","\u065A":"nīmü (short o/e)","\u0656":"khaṛī zer (iː)","\u0657":"ulta pesh (uː)"};
+    return names[ch] || "vowel mark";
+  }
+  function stripMarks(s){ return String(s || "").replace(/[\u064B-\u065F\u0670\u0674\u06D6-\u06ED]/g, ""); }
+  // Kashmiri skeleton for matching a built word to its reading or
+  // recording: marks come off (above), and word-initial أ (ا + ٔ)
+  // and إ (ا + ٕ) fold to their carrier ا, so a word built either
+  // way — أ… or أ… — still finds the same studio word. ٲ (əː) is
+  // a vowel letter in its own right and is not folded.
+  function ksSkeleton(s){ return stripMarks(s).replace(/[أإ]/g, "ا"); }
+  function isPersoMark(ch){
+    if (!ch) return false;
+    var cp = ch.codePointAt(0);
+    return (cp >= 0x064B && cp <= 0x065F) || cp === 0x0670 || (cp >= 0x06D6 && cp <= 0x06ED);
+  }
+  function displayChar(ch){
+    if (isHi() && isCombiningHi(ch)) return "\u25CC" + ch;
+    if (isDiacritic(ch) || (pack().dir === "rtl" && isPersoMark(ch))) return "\u25CC" + ch;
+    return ch;
+  }
+  function isUr(){ return state.lang === "ur"; }
+  function isAr(){ return state.lang === "ar"; }
+  function isKs(){ return state.lang === "ks"; }
+  // Chinese shows pinyin under each character; Hindi and Urdu show the
+  // corresponding Roman transliteration under each letter, so users
+  // who cannot read the script yet can still sound letters out.
+  function hasTranslit(){ return isZh() || isHi() || isUr() || isAr() || isKs(); }
+  function translitFor(ch){
+    var pk = pack();
+    if (pk.charTranslit && pk.charTranslit[ch]) return pk.charTranslit[ch];
+    if (pk.charPinyin && pk.charPinyin[ch]) return pk.charPinyin[ch];
+    return "";
+  }
+  function pinyinFor(ch){ return translitFor(ch); }
+  // Whole-word Roman transliteration for Hindi / Urdu: the proper
+  // reading for built-in words (kitāb, billī), otherwise the letters'
+  // values joined with hyphens (ka-i-ta-ā-ba) as a sounding-out aid.
+  function wordTranslitFor(lang, word){
+    var pk = PACKS[lang];
+    if (!pk || !pk.charTranslit || !word) return "";
+    // Match on the consonant skeleton, so a word built with or
+    // without its vowel marks still finds its proper reading.
+    // Kashmiri also folds أ/إ to ا (see ksSkeleton), so a studio
+    // word containing ٔ/ٕ keeps its own reading however it is built.
+    var skeleton = lang === "ks" ? ksSkeleton(word) : stripMarks(word);
+    // A learner-added Kashmiri word keeps its own Roman reading
+    // (ə, ɨ, ɔ…) even if a built-in word shares its skeleton.
+    if (lang === "ks"){
+      var mine = (pk.words || []).filter(function(x){ return x.user; });
+      for (var m = 0; m < mine.length; m++){
+        if ((mine[m].w === word || ksSkeleton(mine[m].w) === skeleton) && mine[m].t) return mine[m].t;
+      }
+    }
+    var lists = [pk.words || [], pk.dictionary || []];
+    for (var i = 0; i < lists.length; i++){
+      for (var j = 0; j < lists[i].length; j++){
+        var entrySkeleton = lang === "ks" ? ksSkeleton(lists[i][j].w) : stripMarks(lists[i][j].w);
+        if (entrySkeleton === skeleton && lists[i][j].t) return lists[i][j].t;
+      }
+    }
+    // Sounding-out fallback: jazm/sukun and tashdeed/shadda add no
+    // vowel of their own, so they are left out of the joined reading.
+    if (lang === "ks"){
+      // Kashmiri carrier-plus-mark pairs are one vowel, not two:
+      // یٖ iː, وٗ uː, وٚ short o, یٚ/ےٚ short e, and ۄا ɔː. The
+      // palatalisation mark ؠ clings to the consonant before it
+      // (k + ؠ reads kʲ), instead of standing as its own syllable.
+      var tokens = [], prev = "";
+      word.split("").forEach(function(ch){
+        if (ch === "\u0652" || ch === "\u0651") return;
+        if (ch === "\u0656" && prev === "ی" && tokens.length){ tokens[tokens.length - 1] = "iː"; }
+        else if (ch === "\u0657" && prev === "و" && tokens.length){ tokens[tokens.length - 1] = "uː"; }
+        else if (ch === "\u065A" && prev === "و" && tokens.length){ tokens[tokens.length - 1] = "o"; }
+        else if (ch === "\u065A" && (prev === "ی" || prev === "ے") && tokens.length){ tokens[tokens.length - 1] = "e"; }
+        else if (ch === "ا" && prev === "ۄ" && tokens.length){ tokens[tokens.length - 1] = "ɔː"; }
+        else if (ch === "ؠ" && tokens.length){ tokens[tokens.length - 1] += "ʲ"; }
+        else if (pk.charTranslit[ch]){ tokens.push(pk.charTranslit[ch]); }
+        prev = ch;
+      });
+      return tokens.join("-");
+    }
+    return word.split("").filter(function(ch){ return ch !== "\u0652" && ch !== "\u0651"; })
+      .map(function(ch){ return pk.charTranslit[ch] || ""; })
+      .filter(function(x){ return x; }).join("-");
+  }
+  function setClueTranslit(){
+    var el = els.clueTranslit;
+    if (!el) return;
+    var t = "";
+    if ((isHi() || isUr() || isAr() || isKs()) && state.current){
+      t = state.current.t || wordTranslitFor(state.lang, state.current.w);
+    }
+    el.textContent = t ? "Roman: " + t : "";
+    el.hidden = !t;
+    // A built-in Kashmiri word the learner has corrected in the
+    // studio is badged wherever it appears, clue card included.
+    if (els.clueBadge) els.clueBadge.hidden = !(state.current && state.current.corrected);
+  }
+  // For Chinese, colour is by position (see the zh pack note), never
+  // by a fake consonant/vowel split.
+  function carriageGreen(ch, idx){ if (isZh()) return idx % 2 === 1; return isVowel(ch); }
+  function charInnerHTML(ch){
+    if (!hasTranslit()) return displayChar(ch);
+    var tr = translitFor(ch);
+    return '<span class="char-main' + (isDiacritic(ch) ? ' diacritic' : '') + '">' + displayChar(ch) + '</span>' +
+      (tr ? '<span class="' + (isZh() ? "pinyin translit" : "translit") + '">' + tr + '</span>' : '');
+  }
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ================= Sound =================
+     Every letter and every built-in word in every pack has a
+     pre-recorded pronunciation clip in
+     assets/, loaded only when a speaker button is tapped and played
+     through the page's own <audio> element. The
+     Urdu clips are the identical spoken Hindustani forms recorded
+     through the speech tool's Hindi voice (spoken Hindi and Urdu are
+     the same for these elementary words and letter names), so Urdu
+     sound never depends on the device having an Urdu voice either.
+     Vowel diacritic marks have their own clips too
+     (assets/clip.mp3, ur-mark-…, ks-mark-…): each says
+     the mark's name, then an example syllable on ب, Arabic marks
+     in the Arabic voice and Urdu/Kashmiri marks through the
+     Hindi voice, like their letter clips. That includes
+     Kashmiri's own marks (ks-mark-hamza-above.mp3 for ٔ ə,
+     ks-mark-hamza-below.mp3 for ٕ ɨ, and ٟ ٚ ٖ ٗ likewise) and
+     the named clips for أ and ؠ; the central vowels in those
+     clips are the Hindi voice's closest sounds, which is why
+     studio words are always heard in the learner's own recording
+     instead. Arabic clips use the
+     speech tool's Arabic voice. Kashmiri is not
+     in the tool's language list, so Kashmiri clips are likewise the
+     closest spoken forms recorded through its Hindi voice, using
+     elementary words whose spoken forms match.
+     Urdu letters resolve by alphabet index (ur-letter-0 …) and Urdu
+     words by their roman key (ur-word-billi …), in the same map. The
+     device built-in speech voice is missing or silently does nothing
+     in many app webviews, which is why the sound buttons used to
+     appear dead; recordings always play. The device voice is kept
+     only as a bonus for words the learner adds themselves, which
+     have no recording.                                             */
+  var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+  var cachedVoices = [];
+  var liveUtterances = [];
+
+  function refreshVoices(){
+    if (!synth) return;
+    try {
+      var v = synth.getVoices();
+      if (v && v.length) cachedVoices = v;
+    } catch(e){}
+  }
+  if (synth){
+    refreshVoices();
+    try { synth.onvoiceschanged = refreshVoices; } catch(e){}
+  }
+  function voicesAvailable(){
+    refreshVoices();
+    return cachedVoices.length > 0;
+  }
+  function pickVoice(lang){
+    if (!cachedVoices.length) return null;
+    var prefix = (lang || "").slice(0, 2).toLowerCase();
+    var i, v;
+    for (i = 0; i < cachedVoices.length; i++){
+      v = cachedVoices[i];
+      if (v.lang && v.lang.toLowerCase().indexOf(prefix) === 0) return v;
+    }
+    for (i = 0; i < cachedVoices.length; i++){
+      if (cachedVoices[i].default) return cachedVoices[i];
+    }
+    return null;
+  }
+
+  /* ---- Recorded pronunciation clips ----
+     Each clip is a separate file under assets/, fetched only when
+     its speaker button is tapped, so the page itself stays light
+     and loads quickly on a phone. */
+  var CLIP_DATA = {
+    "en-letter-a": "assets/en-letter-a.mp3",
+    "en-letter-b": "assets/en-letter-b.mp3",
+    "en-letter-c": "assets/en-letter-c.mp3",
+    "en-letter-d": "assets/en-letter-d.mp3",
+    "en-letter-e": "assets/en-letter-e.mp3",
+    "en-letter-f": "assets/en-letter-f.mp3",
+    "en-letter-g": "assets/en-letter-g.mp3",
+    "en-letter-h": "assets/en-letter-h.mp3",
+    "en-letter-i": "assets/en-letter-i.mp3",
+    "en-letter-j": "assets/en-letter-j.mp3",
+    "en-letter-k": "assets/en-letter-k.mp3",
+    "en-letter-l": "assets/en-letter-l.mp3",
+    "en-letter-m": "assets/en-letter-m.mp3",
+    "en-letter-n": "assets/en-letter-n.mp3",
+    "en-letter-o": "assets/en-letter-o.mp3",
+    "en-letter-p": "assets/en-letter-p.mp3",
+    "en-letter-q": "assets/en-letter-q.mp3",
+    "en-letter-r": "assets/en-letter-r.mp3",
+    "en-letter-s": "assets/en-letter-s.mp3",
+    "en-letter-t": "assets/en-letter-t.mp3",
+    "en-letter-u": "assets/en-letter-u.mp3",
+    "en-letter-v": "assets/en-letter-v.mp3",
+    "en-letter-w": "assets/en-letter-w.mp3",
+    "en-letter-x": "assets/en-letter-x.mp3",
+    "en-letter-y": "assets/en-letter-y.mp3",
+    "en-letter-z": "assets/en-letter-z.mp3",
+    "en-word-apple": "assets/en-word-apple.mp3",
+    "en-word-bear": "assets/en-word-bear.mp3",
+    "en-word-bee": "assets/en-word-bee.mp3",
+    "en-word-bird": "assets/en-word-bird.mp3",
+    "en-word-book": "assets/en-word-book.mp3",
+    "en-word-bus": "assets/en-word-bus.mp3",
+    "en-word-cake": "assets/en-word-cake.mp3",
+    "en-word-car": "assets/en-word-car.mp3",
+    "en-word-cat": "assets/en-word-cat.mp3",
+    "en-word-cow": "assets/en-word-cow.mp3",
+    "en-word-dog": "assets/en-word-dog.mp3",
+    "en-word-egg": "assets/en-word-egg.mp3",
+    "en-word-fish": "assets/en-word-fish.mp3",
+    "en-word-flower": "assets/en-word-flower.mp3",
+    "en-word-frog": "assets/en-word-frog.mp3",
+    "en-word-hat": "assets/en-word-hat.mp3",
+    "en-word-house": "assets/en-word-house.mp3",
+    "en-word-lion": "assets/en-word-lion.mp3",
+    "en-word-moon": "assets/en-word-moon.mp3",
+    "en-word-pig": "assets/en-word-pig.mp3",
+    "en-word-star": "assets/en-word-star.mp3",
+    "en-word-sun": "assets/en-word-sun.mp3",
+    "en-word-train": "assets/en-word-train.mp3",
+    "en-word-tree": "assets/en-word-tree.mp3",
+    "es-letter-a": "assets/es-letter-a.mp3",
+    "es-letter-b": "assets/es-letter-b.mp3",
+    "es-letter-c": "assets/es-letter-c.mp3",
+    "es-letter-d": "assets/es-letter-d.mp3",
+    "es-letter-e": "assets/es-letter-e.mp3",
+    "es-letter-f": "assets/es-letter-f.mp3",
+    "es-letter-g": "assets/es-letter-g.mp3",
+    "es-letter-h": "assets/es-letter-h.mp3",
+    "es-letter-i": "assets/es-letter-i.mp3",
+    "es-letter-j": "assets/es-letter-j.mp3",
+    "es-letter-k": "assets/es-letter-k.mp3",
+    "es-letter-l": "assets/es-letter-l.mp3",
+    "es-letter-m": "assets/es-letter-m.mp3",
+    "es-letter-n": "assets/es-letter-n.mp3",
+    "es-letter-nn": "assets/es-letter-nn.mp3",
+    "es-letter-o": "assets/es-letter-o.mp3",
+    "es-letter-p": "assets/es-letter-p.mp3",
+    "es-letter-q": "assets/es-letter-q.mp3",
+    "es-letter-r": "assets/es-letter-r.mp3",
+    "es-letter-s": "assets/es-letter-s.mp3",
+    "es-letter-t": "assets/es-letter-t.mp3",
+    "es-letter-u": "assets/es-letter-u.mp3",
+    "es-letter-v": "assets/es-letter-v.mp3",
+    "es-letter-w": "assets/es-letter-w.mp3",
+    "es-letter-x": "assets/es-letter-x.mp3",
+    "es-letter-y": "assets/es-letter-y.mp3",
+    "es-letter-z": "assets/es-letter-z.mp3",
+    "es-word-arbol": "assets/es-word-arbol.mp3",
+    "es-word-casa": "assets/es-word-casa.mp3",
+    "es-word-flor": "assets/es-word-flor.mp3",
+    "es-word-gato": "assets/es-word-gato.mp3",
+    "es-word-leon": "assets/es-word-leon.mp3",
+    "es-word-libro": "assets/es-word-libro.mp3",
+    "es-word-luna": "assets/es-word-luna.mp3",
+    "es-word-mar": "assets/es-word-mar.mp3",
+    "es-word-oso": "assets/es-word-oso.mp3",
+    "es-word-perro": "assets/es-word-perro.mp3",
+    "es-word-pez": "assets/es-word-pez.mp3",
+    "es-word-sol": "assets/es-word-sol.mp3",
+    "es-word-tren": "assets/es-word-tren.mp3",
+    "es-word-uva": "assets/es-word-uva.mp3",
+    "ur-letter-0": "assets/ur-letter-0.mp3",
+    "ur-letter-1": "assets/ur-letter-1.mp3",
+    "ur-letter-2": "assets/ur-letter-2.mp3",
+    "ur-letter-3": "assets/ur-letter-3.mp3",
+    "ur-letter-4": "assets/ur-letter-4.mp3",
+    "ur-letter-5": "assets/ur-letter-5.mp3",
+    "ur-letter-6": "assets/ur-letter-6.mp3",
+    "ur-letter-7": "assets/ur-letter-7.mp3",
+    "ur-letter-8": "assets/ur-letter-8.mp3",
+    "ur-letter-9": "assets/ur-letter-9.mp3",
+    "ur-letter-10": "assets/ur-letter-10.mp3",
+    "ur-letter-11": "assets/ur-letter-11.mp3",
+    "ur-letter-12": "assets/ur-letter-12.mp3",
+    "ur-letter-13": "assets/ur-letter-13.mp3",
+    "ur-letter-14": "assets/ur-letter-14.mp3",
+    "ur-letter-15": "assets/ur-letter-15.mp3",
+    "ur-letter-16": "assets/ur-letter-16.mp3",
+    "ur-letter-17": "assets/ur-letter-17.mp3",
+    "ur-letter-18": "assets/ur-letter-18.mp3",
+    "ur-letter-19": "assets/ur-letter-19.mp3",
+    "ur-letter-20": "assets/ur-letter-20.mp3",
+    "ur-letter-21": "assets/ur-letter-21.mp3",
+    "ur-letter-22": "assets/ur-letter-22.mp3",
+    "ur-letter-23": "assets/ur-letter-23.mp3",
+    "ur-letter-24": "assets/ur-letter-24.mp3",
+    "ur-letter-25": "assets/ur-letter-25.mp3",
+    "ur-letter-26": "assets/ur-letter-26.mp3",
+    "ur-letter-27": "assets/ur-letter-27.mp3",
+    "ur-letter-28": "assets/ur-letter-28.mp3",
+    "ur-letter-29": "assets/ur-letter-29.mp3",
+    "ur-letter-30": "assets/ur-letter-30.mp3",
+    "ur-letter-31": "assets/ur-letter-31.mp3",
+    "ur-letter-32": "assets/ur-letter-32.mp3",
+    "ur-letter-33": "assets/ur-letter-33.mp3",
+    "ur-letter-34": "assets/ur-letter-34.mp3",
+    "ur-letter-35": "assets/ur-letter-35.mp3",
+    "ur-letter-36": "assets/ur-letter-36.mp3",
+    "ur-letter-37": "assets/ur-letter-37.mp3",
+    "ur-letter-38": "assets/ur-letter-38.mp3",
+    "ur-letter-noonghunna": "assets/ur-letter-noonghunna.mp3",
+    "ur-word-billi": "assets/ur-word-billi.mp3",
+    "ur-word-kutta": "assets/ur-word-kutta.mp3",
+    "ur-word-sooraj": "assets/ur-word-sooraj.mp3",
+    "ur-word-chaand": "assets/ur-word-chaand.mp3",
+    "ur-word-phool": "assets/ur-word-phool.mp3",
+    "ur-word-kitaab": "assets/ur-word-kitaab.mp3",
+    "ur-word-ghar": "assets/ur-word-ghar.mp3",
+    "ur-word-machhli": "assets/ur-word-machhli.mp3",
+    "ur-word-parinda": "assets/ur-word-parinda.mp3",
+    "ur-word-saib": "assets/ur-word-saib.mp3",
+    "ur-word-anda": "assets/ur-word-anda.mp3",
+    "ur-word-gaari": "assets/ur-word-gaari.mp3",
+    "ur-word-darakht": "assets/ur-word-darakht.mp3",
+    "ur-word-sher": "assets/ur-word-sher.mp3",
+    "ur-word-titli": "assets/ur-word-titli.mp3",
+    "ur-word-haathi": "assets/ur-word-haathi.mp3",
+    "ur-word-aam": "assets/ur-word-aam.mp3",
+    "ur-word-paani": "assets/ur-word-paani.mp3",
+    "ur-word-doodh": "assets/ur-word-doodh.mp3",
+    "ur-word-makaan": "assets/ur-word-makaan.mp3",
+    "ur-word-bas": "assets/ur-word-bas.mp3",
+    "ur-word-kela": "assets/ur-word-kela.mp3",
+    "ur-word-din": "assets/ur-word-din.mp3",
+    "ur-word-raat": "assets/ur-word-raat.mp3",
+    "ur-word-naak": "assets/ur-word-naak.mp3",
+    "ur-word-haath": "assets/ur-word-haath.mp3",
+    "ur-word-maan": "assets/ur-word-maan.mp3",
+    "ur-word-school": "assets/ur-word-school.mp3",
+    "ur-word-salaam": "assets/ur-word-salaam.mp3",
+    "zh-letter-0": "assets/zh-letter-0.mp3",
+    "zh-letter-1": "assets/zh-letter-1.mp3",
+    "zh-letter-2": "assets/zh-letter-2.mp3",
+    "zh-letter-3": "assets/zh-letter-3.mp3",
+    "zh-letter-4": "assets/zh-letter-4.mp3",
+    "zh-letter-5": "assets/zh-letter-5.mp3",
+    "zh-letter-6": "assets/zh-letter-6.mp3",
+    "zh-letter-7": "assets/zh-letter-7.mp3",
+    "zh-letter-8": "assets/zh-letter-8.mp3",
+    "zh-letter-9": "assets/zh-letter-9.mp3",
+    "zh-letter-10": "assets/zh-letter-10.mp3",
+    "zh-letter-11": "assets/zh-letter-11.mp3",
+    "zh-letter-12": "assets/zh-letter-12.mp3",
+    "zh-letter-13": "assets/zh-letter-13.mp3",
+    "zh-letter-14": "assets/zh-letter-14.mp3",
+    "zh-letter-15": "assets/zh-letter-15.mp3",
+    "zh-letter-16": "assets/zh-letter-16.mp3",
+    "zh-letter-17": "assets/zh-letter-17.mp3",
+    "zh-letter-18": "assets/zh-letter-18.mp3",
+    "zh-letter-19": "assets/zh-letter-19.mp3",
+    "zh-letter-20": "assets/zh-letter-20.mp3",
+    "zh-letter-21": "assets/zh-letter-21.mp3",
+    "zh-letter-22": "assets/zh-letter-22.mp3",
+    "zh-letter-23": "assets/zh-letter-23.mp3",
+    "zh-letter-24": "assets/zh-letter-24.mp3",
+    "zh-letter-25": "assets/zh-letter-25.mp3",
+    "zh-letter-26": "assets/zh-letter-26.mp3",
+    "zh-letter-27": "assets/zh-letter-27.mp3",
+    "zh-letter-28": "assets/zh-letter-28.mp3",
+    "zh-letter-29": "assets/zh-letter-29.mp3",
+    "zh-letter-30": "assets/zh-letter-30.mp3",
+    "zh-letter-31": "assets/zh-letter-31.mp3",
+    "zh-letter-32": "assets/zh-letter-32.mp3",
+    "zh-letter-33": "assets/zh-letter-33.mp3",
+    "zh-letter-34": "assets/zh-letter-34.mp3",
+    "zh-letter-35": "assets/zh-letter-35.mp3",
+    "zh-letter-36": "assets/zh-letter-36.mp3",
+    "zh-letter-37": "assets/zh-letter-37.mp3",
+    "zh-letter-38": "assets/zh-letter-38.mp3",
+    "zh-letter-39": "assets/zh-letter-39.mp3",
+    "zh-letter-40": "assets/zh-letter-40.mp3",
+    "zh-letter-41": "assets/zh-letter-41.mp3",
+    "zh-letter-42": "assets/zh-letter-42.mp3",
+    "zh-letter-43": "assets/zh-letter-43.mp3",
+    "zh-letter-44": "assets/zh-letter-44.mp3",
+    "zh-letter-45": "assets/zh-letter-45.mp3",
+    "zh-letter-46": "assets/zh-letter-46.mp3",
+    "zh-letter-47": "assets/zh-letter-47.mp3",
+    "zh-letter-48": "assets/zh-letter-48.mp3",
+    "zh-letter-49": "assets/zh-letter-49.mp3",
+    "zh-letter-50": "assets/zh-letter-50.mp3",
+    "zh-letter-51": "assets/zh-letter-51.mp3",
+    "zh-letter-52": "assets/zh-letter-52.mp3",
+    "zh-letter-53": "assets/zh-letter-53.mp3",
+    "zh-word-taiyang": "assets/zh-word-taiyang.mp3",
+    "zh-word-yueliang": "assets/zh-word-yueliang.mp3",
+    "zh-word-pingguo": "assets/zh-word-pingguo.mp3",
+    "zh-word-xuexiao": "assets/zh-word-xuexiao.mp3",
+    "zh-word-pengyou": "assets/zh-word-pengyou.mp3",
+    "zh-word-xiaomao": "assets/zh-word-xiaomao.mp3",
+    "zh-word-xiaogou": "assets/zh-word-xiaogou.mp3",
+    "zh-word-daxiang": "assets/zh-word-daxiang.mp3",
+    "zh-word-xiongmao": "assets/zh-word-xiongmao.mp3",
+    "zh-word-huoche": "assets/zh-word-huoche.mp3",
+    "zh-word-qiche": "assets/zh-word-qiche.mp3",
+    "zh-word-feiji": "assets/zh-word-feiji.mp3",
+    "zh-word-xiaoniao": "assets/zh-word-xiaoniao.mp3",
+    "zh-word-dashu": "assets/zh-word-dashu.mp3",
+    "zh-word-jinyu": "assets/zh-word-jinyu.mp3",
+    "zh-word-shubao": "assets/zh-word-shubao.mp3",
+    "zh-word-nihao": "assets/zh-word-nihao.mp3",
+    "zh-word-mama": "assets/zh-word-mama.mp3",
+    "zh-word-baba": "assets/zh-word-baba.mp3",
+    "zh-word-laoshi": "assets/zh-word-laoshi.mp3",
+    "zh-word-zhongguo": "assets/zh-word-zhongguo.mp3",
+    "zh-word-zhongwen": "assets/zh-word-zhongwen.mp3",
+    "zh-word-xuesheng": "assets/zh-word-xuesheng.mp3",
+    "zh-word-aixin": "assets/zh-word-aixin.mp3",
+    "zh-word-xiexie": "assets/zh-word-xiexie.mp3",
+    "zh-word-dahai": "assets/zh-word-dahai.mp3",
+    "langname-en": "assets/langname-en.mp3",
+    "langname-es": "assets/langname-es.mp3",
+    "langname-ur": "assets/langname-ur.mp3",
+    "langname-zh": "assets/langname-zh.mp3",
+    "hi-letter-0": "assets/hi-letter-0.mp3",
+    "hi-letter-1": "assets/hi-letter-1.mp3",
+    "hi-letter-2": "assets/hi-letter-2.mp3",
+    "hi-letter-3": "assets/hi-letter-3.mp3",
+    "hi-letter-4": "assets/hi-letter-4.mp3",
+    "hi-letter-5": "assets/hi-letter-5.mp3",
+    "hi-letter-6": "assets/hi-letter-6.mp3",
+    "hi-letter-7": "assets/hi-letter-7.mp3",
+    "hi-letter-8": "assets/hi-letter-8.mp3",
+    "hi-letter-9": "assets/hi-letter-9.mp3",
+    "hi-letter-10": "assets/hi-letter-10.mp3",
+    "hi-letter-11": "assets/hi-letter-11.mp3",
+    "hi-letter-12": "assets/hi-letter-12.mp3",
+    "hi-letter-13": "assets/hi-letter-13.mp3",
+    "hi-letter-14": "assets/hi-letter-14.mp3",
+    "hi-letter-15": "assets/hi-letter-15.mp3",
+    "hi-letter-16": "assets/hi-letter-16.mp3",
+    "hi-letter-17": "assets/hi-letter-17.mp3",
+    "hi-letter-18": "assets/hi-letter-18.mp3",
+    "hi-letter-19": "assets/hi-letter-19.mp3",
+    "hi-letter-20": "assets/hi-letter-20.mp3",
+    "hi-letter-21": "assets/hi-letter-21.mp3",
+    "hi-letter-22": "assets/hi-letter-22.mp3",
+    "hi-letter-23": "assets/hi-letter-23.mp3",
+    "hi-letter-24": "assets/hi-letter-24.mp3",
+    "hi-letter-25": "assets/hi-letter-25.mp3",
+    "hi-letter-26": "assets/hi-letter-26.mp3",
+    "hi-letter-27": "assets/hi-letter-27.mp3",
+    "hi-letter-28": "assets/hi-letter-28.mp3",
+    "hi-letter-29": "assets/hi-letter-29.mp3",
+    "hi-letter-30": "assets/hi-letter-30.mp3",
+    "hi-letter-31": "assets/hi-letter-31.mp3",
+    "hi-letter-32": "assets/hi-letter-32.mp3",
+    "hi-letter-33": "assets/hi-letter-33.mp3",
+    "hi-letter-34": "assets/hi-letter-34.mp3",
+    "hi-letter-35": "assets/hi-letter-35.mp3",
+    "hi-letter-36": "assets/hi-letter-36.mp3",
+    "hi-letter-37": "assets/hi-letter-37.mp3",
+    "hi-letter-38": "assets/hi-letter-38.mp3",
+    "hi-letter-39": "assets/hi-letter-39.mp3",
+    "hi-letter-40": "assets/hi-letter-40.mp3",
+    "hi-letter-41": "assets/hi-letter-41.mp3",
+    "hi-letter-42": "assets/hi-letter-42.mp3",
+    "hi-letter-43": "assets/hi-letter-43.mp3",
+    "hi-letter-44": "assets/hi-letter-44.mp3",
+    "hi-letter-45": "assets/hi-letter-45.mp3",
+    "hi-letter-46": "assets/hi-letter-46.mp3",
+    "hi-letter-47": "assets/hi-letter-47.mp3",
+    "hi-letter-48": "assets/hi-letter-48.mp3",
+    "hi-letter-49": "assets/hi-letter-49.mp3",
+    "hi-letter-50": "assets/hi-letter-50.mp3",
+    "hi-letter-51": "assets/hi-letter-51.mp3",
+    "hi-letter-52": "assets/hi-letter-52.mp3",
+    "hi-letter-53": "assets/hi-letter-53.mp3",
+    "hi-letter-54": "assets/hi-letter-54.mp3",
+    "hi-letter-55": "assets/hi-letter-55.mp3",
+    "hi-letter-56": "assets/hi-letter-56.mp3",
+    "hi-letter-57": "assets/hi-letter-57.mp3",
+    "hi-letter-58": "assets/hi-letter-58.mp3",
+    "hi-letter-59": "assets/hi-letter-59.mp3",
+    "hi-letter-60": "assets/hi-letter-60.mp3",
+    "hi-word-aam": "assets/hi-word-aam.mp3",
+    "hi-word-seb": "assets/hi-word-seb.mp3",
+    "hi-word-kela": "assets/hi-word-kela.mp3",
+    "hi-word-paani": "assets/hi-word-paani.mp3",
+    "hi-word-doodh": "assets/hi-word-doodh.mp3",
+    "hi-word-roti": "assets/hi-word-roti.mp3",
+    "hi-word-kitaab": "assets/hi-word-kitaab.mp3",
+    "hi-word-ghar": "assets/hi-word-ghar.mp3",
+    "hi-word-sooraj": "assets/hi-word-sooraj.mp3",
+    "hi-word-chaand": "assets/hi-word-chaand.mp3",
+    "hi-word-phool": "assets/hi-word-phool.mp3",
+    "hi-word-machhli": "assets/hi-word-machhli.mp3",
+    "hi-word-haathi": "assets/hi-word-haathi.mp3",
+    "hi-word-gaay": "assets/hi-word-gaay.mp3",
+    "hi-word-taara": "assets/hi-word-taara.mp3",
+    "hi-word-maa": "assets/hi-word-maa.mp3",
+    "hi-word-namaste": "assets/hi-word-namaste.mp3",
+    "hi-word-chaay": "assets/hi-word-chaay.mp3",
+    "hi-word-din": "assets/hi-word-din.mp3",
+    "hi-word-raat": "assets/hi-word-raat.mp3",
+    "hi-word-haath": "assets/hi-word-haath.mp3",
+    "hi-word-kamal": "assets/hi-word-kamal.mp3",
+    "hi-word-mor": "assets/hi-word-mor.mp3",
+    "hi-word-dost": "assets/hi-word-dost.mp3",
+    "langname-hi": "assets/langname-hi.mp3",
+    "ar-letter-0": "assets/ar-letter-0.mp3",
+    "ar-letter-1": "assets/ar-letter-1.mp3",
+    "ar-letter-10": "assets/ar-letter-10.mp3",
+    "ar-letter-11": "assets/ar-letter-11.mp3",
+    "ar-letter-12": "assets/ar-letter-12.mp3",
+    "ar-letter-13": "assets/ar-letter-13.mp3",
+    "ar-letter-14": "assets/ar-letter-14.mp3",
+    "ar-letter-15": "assets/ar-letter-15.mp3",
+    "ar-letter-16": "assets/ar-letter-16.mp3",
+    "ar-letter-17": "assets/ar-letter-17.mp3",
+    "ar-letter-18": "assets/ar-letter-18.mp3",
+    "ar-letter-19": "assets/ar-letter-19.mp3",
+    "ar-letter-2": "assets/ar-letter-2.mp3",
+    "ar-letter-20": "assets/ar-letter-20.mp3",
+    "ar-letter-21": "assets/ar-letter-21.mp3",
+    "ar-letter-22": "assets/ar-letter-22.mp3",
+    "ar-letter-23": "assets/ar-letter-23.mp3",
+    "ar-letter-24": "assets/ar-letter-24.mp3",
+    "ar-letter-25": "assets/ar-letter-25.mp3",
+    "ar-letter-26": "assets/ar-letter-26.mp3",
+    "ar-letter-27": "assets/ar-letter-27.mp3",
+    "ar-letter-28": "assets/ar-letter-28.mp3",
+    "ar-letter-29": "assets/ar-letter-29.mp3",
+    "ar-letter-3": "assets/ar-letter-3.mp3",
+    "ar-letter-30": "assets/ar-letter-30.mp3",
+    "ar-letter-31": "assets/ar-letter-31.mp3",
+    "ar-letter-32": "assets/ar-letter-32.mp3",
+    "ar-letter-33": "assets/ar-letter-33.mp3",
+    "ar-letter-34": "assets/ar-letter-34.mp3",
+    "ar-letter-35": "assets/ar-letter-35.mp3",
+    "ar-letter-4": "assets/ar-letter-4.mp3",
+    "ar-letter-5": "assets/ar-letter-5.mp3",
+    "ar-letter-6": "assets/ar-letter-6.mp3",
+    "ar-letter-7": "assets/ar-letter-7.mp3",
+    "ar-letter-8": "assets/ar-letter-8.mp3",
+    "ar-letter-9": "assets/ar-letter-9.mp3",
+    "ar-word-arnab": "assets/ar-word-arnab.mp3",
+    "ar-word-asad": "assets/ar-word-asad.mp3",
+    "ar-word-ayn": "assets/ar-word-ayn.mp3",
+    "ar-word-baab": "assets/ar-word-baab.mp3",
+    "ar-word-bahr": "assets/ar-word-bahr.mp3",
+    "ar-word-bayt": "assets/ar-word-bayt.mp3",
+    "ar-word-fiil": "assets/ar-word-fiil.mp3",
+    "ar-word-haliib": "assets/ar-word-haliib.mp3",
+    "ar-word-hisaan": "assets/ar-word-hisaan.mp3",
+    "ar-word-kalb": "assets/ar-word-kalb.mp3",
+    "ar-word-khubz": "assets/ar-word-khubz.mp3",
+    "ar-word-kitaab": "assets/ar-word-kitaab.mp3",
+    "ar-word-layl": "assets/ar-word-layl.mp3",
+    "ar-word-maa": "assets/ar-word-maa.mp3",
+    "ar-word-madrasa": "assets/ar-word-madrasa.mp3",
+    "ar-word-najm": "assets/ar-word-najm.mp3",
+    "ar-word-qalam": "assets/ar-word-qalam.mp3",
+    "ar-word-qalb": "assets/ar-word-qalb.mp3",
+    "ar-word-qamar": "assets/ar-word-qamar.mp3",
+    "ar-word-qitaar": "assets/ar-word-qitaar.mp3",
+    "ar-word-qitt": "assets/ar-word-qitt.mp3",
+    "ar-word-sadiiq": "assets/ar-word-sadiiq.mp3",
+    "ar-word-salaam": "assets/ar-word-salaam.mp3",
+    "ar-word-samak": "assets/ar-word-samak.mp3",
+    "ar-word-sayyaara": "assets/ar-word-sayyaara.mp3",
+    "ar-word-shajara": "assets/ar-word-shajara.mp3",
+    "ar-word-shams": "assets/ar-word-shams.mp3",
+    "ar-word-taa-ir": "assets/ar-word-taa-ir.mp3",
+    "ar-word-tuffaaha": "assets/ar-word-tuffaaha.mp3",
+    "ar-word-warda": "assets/ar-word-warda.mp3",
+    "ar-word-yad": "assets/ar-word-yad.mp3",
+    "ar-word-yawm": "assets/ar-word-yawm.mp3",
+    "ks-letter-0": "assets/ks-letter-0.mp3",
+    "ks-letter-1": "assets/ks-letter-1.mp3",
+    "ks-letter-10": "assets/ks-letter-10.mp3",
+    "ks-letter-11": "assets/ks-letter-11.mp3",
+    "ks-letter-12": "assets/ks-letter-12.mp3",
+    "ks-letter-13": "assets/ks-letter-13.mp3",
+    "ks-letter-14": "assets/ks-letter-14.mp3",
+    "ks-letter-15": "assets/ks-letter-15.mp3",
+    "ks-letter-16": "assets/ks-letter-16.mp3",
+    "ks-letter-17": "assets/ks-letter-17.mp3",
+    "ks-letter-18": "assets/ks-letter-18.mp3",
+    "ks-letter-19": "assets/ks-letter-19.mp3",
+    "ks-letter-2": "assets/ks-letter-2.mp3",
+    "ks-letter-20": "assets/ks-letter-20.mp3",
+    "ks-letter-21": "assets/ks-letter-21.mp3",
+    "ks-letter-22": "assets/ks-letter-22.mp3",
+    "ks-letter-23": "assets/ks-letter-23.mp3",
+    "ks-letter-24": "assets/ks-letter-24.mp3",
+    "ks-letter-25": "assets/ks-letter-25.mp3",
+    "ks-letter-26": "assets/ks-letter-26.mp3",
+    "ks-letter-27": "assets/ks-letter-27.mp3",
+    "ks-letter-28": "assets/ks-letter-28.mp3",
+    "ks-letter-29": "assets/ks-letter-29.mp3",
+    "ks-letter-3": "assets/ks-letter-3.mp3",
+    "ks-letter-30": "assets/ks-letter-30.mp3",
+    "ks-letter-31": "assets/ks-letter-31.mp3",
+    "ks-letter-32": "assets/ks-letter-32.mp3",
+    "ks-letter-33": "assets/ks-letter-33.mp3",
+    "ks-letter-34": "assets/ks-letter-34.mp3",
+    "ks-letter-35": "assets/ks-letter-35.mp3",
+    "ks-letter-36": "assets/ks-letter-36.mp3",
+    "ks-letter-37": "assets/ks-letter-37.mp3",
+    "ks-letter-38": "assets/ks-letter-38.mp3",
+    "ks-letter-39": "assets/ks-letter-39.mp3",
+    "ks-letter-4": "assets/ks-letter-4.mp3",
+    "ks-letter-40": "assets/ks-letter-40.mp3",
+    "ks-letter-41": "assets/ks-letter-41.mp3",
+    "ks-letter-42": "assets/ks-letter-42.mp3",
+    "ks-letter-43": "assets/ks-letter-43.mp3",
+    "ks-letter-44": "assets/ks-letter-44.mp3",
+    "ks-letter-45": "assets/ks-letter-45.mp3",
+    "ks-letter-46": "assets/ks-letter-46.mp3",
+    "ks-letter-5": "assets/ks-letter-5.mp3",
+    "ks-letter-6": "assets/ks-letter-6.mp3",
+    "ks-letter-7": "assets/ks-letter-7.mp3",
+    "ks-letter-8": "assets/ks-letter-8.mp3",
+    "ks-letter-9": "assets/ks-letter-9.mp3",
+    "ks-word-aaftaab": "assets/ks-word-aaftaab.mp3",
+    "ks-word-akh": "assets/ks-word-akh.mp3",
+    "ks-word-amb": "assets/ks-word-amb.mp3",
+    "ks-word-ath": "assets/ks-word-ath.mp3",
+    "ks-word-baagh": "assets/ks-word-baagh.mp3",
+    "ks-word-dil": "assets/ks-word-dil.mp3",
+    "ks-word-dod": "assets/ks-word-dod.mp3",
+    "ks-word-doh": "assets/ks-word-doh.mp3",
+    "ks-word-dost": "assets/ks-word-dost.mp3",
+    "ks-word-gaav": "assets/ks-word-gaav.mp3",
+    "ks-word-gul": "assets/ks-word-gul.mp3",
+    "ks-word-huun": "assets/ks-word-huun.mp3",
+    "ks-word-kaan": "assets/ks-word-kaan.mp3",
+    "ks-word-kitaab": "assets/ks-word-kitaab.mp3",
+    "ks-word-kor": "assets/ks-word-kor.mp3",
+    "ks-word-kukur": "assets/ks-word-kukur.mp3",
+    "ks-word-maaj": "assets/ks-word-maaj.mp3",
+    "ks-word-makaan": "assets/ks-word-makaan.mp3",
+    "ks-word-mokh": "assets/ks-word-mokh.mp3",
+    "ks-word-naav": "assets/ks-word-naav.mp3",
+    "ks-word-nas": "assets/ks-word-nas.mp3",
+    "ks-word-phal": "assets/ks-word-phal.mp3",
+    "ks-word-qalam": "assets/ks-word-qalam.mp3",
+    "ks-word-raath": "assets/ks-word-raath.mp3",
+    "ks-word-salaam": "assets/ks-word-salaam.mp3",
+    "ks-word-shahar": "assets/ks-word-shahar.mp3",
+    "ks-word-tsuunt": "assets/ks-word-tsuunt.mp3",
+    "ks-word-zuun": "assets/ks-word-zuun.mp3",
+    "ur-mark-fatha": "assets/ur-mark-fatha.mp3",
+    "ur-mark-damma": "assets/ur-mark-damma.mp3",
+    "ur-mark-kasra": "assets/ur-mark-kasra.mp3",
+    "ur-mark-sukun": "assets/ur-mark-sukun.mp3",
+    "ur-mark-shadda": "assets/ur-mark-shadda.mp3",
+    "ur-mark-fathatan": "assets/ur-mark-fathatan.mp3",
+    "ur-mark-dammatan": "assets/ur-mark-dammatan.mp3",
+    "ur-mark-kasratan": "assets/ur-mark-kasratan.mp3",
+    "ar-mark-fatha": "assets/ar-mark-fatha.mp3",
+    "ar-mark-damma": "assets/ar-mark-damma.mp3",
+    "ar-mark-kasra": "assets/ar-mark-kasra.mp3",
+    "ar-mark-sukun": "assets/ar-mark-sukun.mp3",
+    "ar-mark-shadda": "assets/ar-mark-shadda.mp3",
+    "ar-mark-fathatan": "assets/ar-mark-fathatan.mp3",
+    "ar-mark-dammatan": "assets/ar-mark-dammatan.mp3",
+    "ar-mark-kasratan": "assets/ar-mark-kasratan.mp3",
+    "ks-mark-fatha": "assets/ks-mark-fatha.mp3",
+    "ks-mark-damma": "assets/ks-mark-damma.mp3",
+    "ks-mark-kasra": "assets/ks-mark-kasra.mp3",
+    "ks-mark-sukun": "assets/ks-mark-sukun.mp3",
+    "ks-mark-shadda": "assets/ks-mark-shadda.mp3",
+    "ks-mark-fathatan": "assets/ks-mark-fathatan.mp3",
+    "ks-mark-dammatan": "assets/ks-mark-dammatan.mp3",
+    "ks-mark-kasratan": "assets/ks-mark-kasratan.mp3",
+    "ks-mark-hamza-above": "assets/ks-mark-hamza-above.mp3",
+    "ks-mark-hamza-below": "assets/ks-mark-hamza-below.mp3",
+    "ks-mark-wavy-hamza-below": "assets/ks-mark-wavy-hamza-below.mp3",
+    "ks-mark-small-v-above": "assets/ks-mark-small-v-above.mp3",
+    "ks-mark-subscript-alef": "assets/ks-mark-subscript-alef.mp3",
+    "ks-mark-inverted-damma": "assets/ks-mark-inverted-damma.mp3",
+    "ks-letter-alef-hamza-above": "assets/ks-letter-alef-hamza-above.mp3",
+    "ks-letter-kashmiri-yeh": "assets/ks-letter-kashmiri-yeh.mp3",
+    "langname-ar": "assets/langname-ar.mp3",
+    "langname-ks": "assets/langname-ks.mp3"
+  };
+  var clipPlayer = null;
+  var playRun = 0;
+  function stripAccents(s){
+    s = String(s || "");
+    return s.normalize ? s.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : s;
+  }
+  // Snapshot of the built-in word lists, taken before any learner-added
+  // words join a pack: only these words have recordings.
+  var BUILTIN_WORD_KEYS = {};
+  var WORD_CLIP_KEYS = {};
+  Object.keys(PACKS).forEach(function(pid){
+    var set = {};
+    var byWord = {};
+    PACKS[pid].words.forEach(function(w){
+      var clipKey = (w.k || stripAccents(w.w.toUpperCase())).toLowerCase();
+      set[clipKey] = true;
+      byWord[stripMarks(stripAccents(w.w.toUpperCase()))] = clipKey;
+    });
+    (PACKS[pid].dictionary || []).forEach(function(w){
+      var clipKey = (w.k || stripAccents(w.w.toUpperCase())).toLowerCase();
+      set[clipKey] = true;
+      byWord[stripMarks(stripAccents(w.w.toUpperCase()))] = clipKey;
+    });
+    BUILTIN_WORD_KEYS[pid] = set;
+    WORD_CLIP_KEYS[pid] = byWord;
+  });
+  function letterClip(packId, ch){
+    var c = String(ch || "").toUpperCase();
+    // Vowel diacritic marks resolve to their own recorded clips,
+    // named by mark (assets/clip.mp3 …), not by alphabet
+    // position, so every letter clip keeps its index.
+    if (DIACRITIC_KEYS[c] && (packId === "ur" || packId === "ar" || packId === "ks")){
+      return CLIP_DATA[packId + "-mark-" + DIACRITIC_KEYS[c]] || null;
+    }
+    // Kashmiri's own vowel marks (ٔ ٕ ٟ ٚ ٖ ٗ) resolve the same
+    // way, by mark name, in the Kashmiri pack only.
+    if (KS_MARK_KEYS[c] && packId === "ks"){
+      return CLIP_DATA["ks-mark-" + KS_MARK_KEYS[c]] || null;
+    }
+    // أ (word-initial ə) and ؠ (palatalisation) sit after the
+    // indexed letters in the shed, so their clips are named, not
+    // numbered — every earlier ks-letter-N keeps its letter.
+    if (packId === "ks" && c === "أ") return CLIP_DATA["ks-letter-alef-hamza-above"] || null;
+    if (packId === "ks" && c === "ؠ") return CLIP_DATA["ks-letter-kashmiri-yeh"] || null;
+    var pk = PACKS[packId];
+    if (pk && pk.alphabet){
+      var ai = pk.alphabet.indexOf(c);
+      if (ai !== -1) return CLIP_DATA[packId + "-letter-" + ai] || null;
+    }
+    if (c === "Ñ") return packId === "es" ? (CLIP_DATA["es-letter-nn"] || null) : null;
+    // ں (noon ghunna) is not a separate tile in the Urdu pack, but it
+    // appears inside built words such as ماں, so its name is recorded too.
+    if (c === "ں") return packId === "ur" ? (CLIP_DATA["ur-letter-noonghunna"] || null) : null;
+    var base = stripAccents(c);
+    if (!/^[A-Z]$/.test(base)) return null;
+    return CLIP_DATA[packId + "-letter-" + base.toLowerCase()] || null;
+  }
+  function wordClip(packId, word){
+    // A built-in Kashmiri word corrected in the studio: the corrected
+    // spelling still resolves to the original word's built-in clip
+    // (the studio warns it may not match the corrected spelling when
+    // the learner has no recording of their own, and their recording
+    // always wins in speak()/speakWord()). The superseded original
+    // spelling no longer claims that clip.
+    if (packId === "ks" && typeof ksCorrections !== "undefined" && ksCorrections){
+      var ksNorm = ksSkeleton(String(word || ""));
+      var corrKeys = Object.keys(ksCorrections);
+      for (var ci = 0; ci < corrKeys.length; ci++){
+        var corr = ksCorrections[corrKeys[ci]];
+        if (!corr || !corr.w) continue;
+        if (ksSkeleton(corr.w) === ksNorm){
+          var origKey = WORD_CLIP_KEYS.ks && WORD_CLIP_KEYS.ks[stripMarks(corrKeys[ci].toUpperCase())];
+          return origKey ? (CLIP_DATA["ks-word-" + origKey] || null) : null;
+        }
+        if (ksSkeleton(corrKeys[ci]) === ksNorm && ksSkeleton(corr.w) !== ksNorm) return null;
+      }
+    }
+    // Skeleton or fully vocalised, the same word finds its clip.
+    var norm = stripMarks(stripAccents(String(word || "").toUpperCase()));
+    var key = WORD_CLIP_KEYS[packId] && WORD_CLIP_KEYS[packId][norm];
+    if (!key) return null;
+    if (!BUILTIN_WORD_KEYS[packId] || !BUILTIN_WORD_KEYS[packId][key]) return null;
+    return CLIP_DATA[packId + "-word-" + key] || null;
+  }
+  function letterClipsFor(packId, text){
+    var urls = [];
+    String(text || "").toUpperCase().split("").forEach(function(ch){
+      var u = letterClip(packId, ch);
+      if (u) urls.push(u);
+    });
+    return urls;
+  }
+  function stopSound(){
+    playRun++;
+    if (clipPlayer){
+      clipPlayer.onended = null;
+      clipPlayer.onerror = null;
+      try { clipPlayer.pause(); } catch(e){}
+    }
+    if (synth){ try { synth.cancel(); } catch(e){} }
+    liveUtterances.length = 0;
+  }
+  function playClips(urls, onDone){
+    if (!urls.length){ if (onDone) onDone(); return; }
+    stopSound();
+    var run = playRun;
+    if (!clipPlayer) clipPlayer = document.getElementById("clipPlayer") || new Audio();
+    var el = clipPlayer;
+    el.preload = "auto";
+    var i = 0;
+    function next(){
+      if (run !== playRun) return;
+      var url = urls[i++];
+      if (!url){ if (onDone) onDone(); return; }
+      el.onended = next;
+      el.onerror = next;
+      el.src = url;
+      var p = el.play();
+      if (p && p.catch) p.catch(function(){});
+    }
+    next();
+  }
+
+  /* Warm up the device voice list on the first touch anywhere, so
+     the fallback for learner-added words is ready if it is needed. */
+  document.addEventListener("pointerdown", refreshVoices, true);
+
+  function dropUtterance(u){
+    var i = liveUtterances.indexOf(u);
+    if (i !== -1) liveUtterances.splice(i, 1);
+  }
+  /* Device voice: only for text with no recording (words the learner
+     adds, the sound-on greeting). Voices often arrive late, so wait
+     briefly for them before giving up.                            */
+  function speakDevice(text, lang){
+    if (!synth) return;
+    var retried = false;
+    function speakNow(){
+      try {
+        refreshVoices();
+        if (!retried && (synth.speaking || synth.pending)){
+          // Speaking in the same tick as cancel() makes Chrome drop
+          // the utterance; stop, wait a beat, then speak.
+          retried = true;
+          synth.cancel();
+          setTimeout(speakNow, 90);
+          return;
+        }
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
+        u.rate = 0.85;
+        var v = pickVoice(lang);
+        if (v){ u.voice = v; u.lang = v.lang; }
+        liveUtterances.push(u);
+        u.onend = function(){ dropUtterance(u); };
+        u.onerror = function(){ dropUtterance(u); };
+        try { synth.resume(); } catch(e){}
+        synth.speak(u);
+      } catch(e){}
+    }
+    if (!voicesAvailable()){
+      var fired = false;
+      var fire = function(){ if (fired) return; fired = true; speakNow(); };
+      try { synth.addEventListener("voiceschanged", fire); } catch(e){}
+      setTimeout(fire, 600);
+    } else {
+      speakNow();
+    }
+  }
+  function packIdForLang(lang){
+    var l = String(lang || "").toLowerCase();
+    if (l.indexOf("ur") === 0) return "ur";
+    if (l.indexOf("es") === 0) return "es";
+    if (l.indexOf("zh") === 0) return "zh";
+    if (l.indexOf("hi") === 0) return "hi";
+    if (l.indexOf("ar") === 0) return "ar";
+    if (l.indexOf("ks") === 0) return "ks";
+    return "en";
+  }
+  function speak(text, langOverride){
+    if (!state.sound) return;
+    var lang = langOverride || pack().lang;
+    var pid = langOverride ? packIdForLang(langOverride) : state.lang;
+    var t = String(text || "").trim();
+    if (!t) return;
+    // A Kashmiri word the learner added, or re-recorded, is always
+    // heard in their own voice — never the closest-voice recording.
+    if (pid === "ks"){
+      var own = ksOwnAudio(t);
+      if (own){ playClips([own]); return; }
+    }
+    stopSound();
+    if (t.length === 1){
+      var lc = letterClip(pid, t);
+      if (lc){ playClips([lc]); return; }
+    }
+    var wc = wordClip(pid, t);
+    if (wc){ playClips([wc]); return; }
+    // No recording for this text: spell it with the recorded letter
+    // clips when it is letters only, then let the device voice try.
+    var squashed = t.replace(/\s+/g, "");
+    if (/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\u0600-\u06FF\u0900-\u097F\u4E00-\u9FFF]+$/.test(squashed)){
+      var urls = letterClipsFor(pid, squashed);
+      if (urls.length){
+        playClips(urls, function(){ if (state.sound) speakDevice(t, lang); });
+        return;
+      }
+    }
+    speakDevice(t, lang);
+  }
+  function speakWord(word){
+    if (!state.sound) return;
+    var pid = state.lang;
+    // Learner-added / re-recorded Kashmiri: their recording only,
+    // with no letter-by-letter spelling in the approximate voice,
+    // which would flatten the very sounds they corrected.
+    if (pid === "ks"){
+      var own = ksOwnAudio(word);
+      if (own){ playClips([own]); return; }
+    }
+    var lang = pack().lang;
+    var wc = wordClip(pid, word);
+    var urls = letterClipsFor(pid, word);
+    stopSound();
+    if (wc){
+      // Hear the word itself, then hear it spelled letter by letter —
+      // all from the recordings, so it works on every device.
+      playClips([wc].concat(urls));
+    } else if (urls.length){
+      // A word the learner added: spell it with the letter recordings,
+      // then let the device voice try the whole word.
+      playClips(urls, function(){ if (state.sound) speakDevice(String(word).toLowerCase(), lang); });
+    } else {
+      speakDevice(String(word).toLowerCase(), lang);
+    }
+  }
+
+  /* ================= Confetti ================= */
+  function confetti(){
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var colors = ["#2563eb","#22c55e","#facc15","#f97316","#ef4444","#a855f7"];
+    for (var i = 0; i < 42; i++){
+      var d = document.createElement("div");
+      d.className = "confetti-piece";
+      var size = 6 + Math.random() * 8;
+      d.style.width = size + "px";
+      d.style.height = (size * 0.6 + 4) + "px";
+      d.style.left = (Math.random() * 100) + "vw";
+      d.style.background = colors[i % colors.length];
+      d.style.animationDuration = (1.4 + Math.random() * 1.4) + "s";
+      d.style.animationDelay = (Math.random() * 0.35) + "s";
+      document.body.appendChild(d);
+      (function(el){ setTimeout(function(){ el.remove(); }, 3400); })(d);
+    }
+  }
+
+  /* ================= Train building helpers ================= */
+  function locoHTML(){
+    return '<div class="loco" aria-hidden="true">' +
+      '<div class="steam"><span></span><span></span><span></span></div>' +
+      '<div class="loco-body"><span class="loco-face">AMU</span></div>' +
+      '<div class="wheels"><div class="wheel"></div><div class="wheel"></div></div>' +
+    '</div>';
+  }
+  // Bring the engine end of a long train into view inside its
+  // scrolling station — the left end for LTR packs, the right end
+  // for RTL packs — so a departure is always seen engine-first
+  // instead of starting off-screen or clipped mid-train.
+  function scrollTrainToEngine(trainEl){
+    var scroller = trainEl && trainEl.parentElement;
+    if (!scroller) return;
+    scroller.scrollLeft = pack().dir === "rtl" ? scroller.scrollWidth : 0;
+  }
+  function scrollTrainToNewest(trainEl){
+    var scroller = trainEl && trainEl.parentElement;
+    if (!scroller) return;
+    // The newest carriage is at the far end from the engine.
+    scroller.scrollLeft = pack().dir === "rtl" ? 0 : scroller.scrollWidth;
+  }
+  function wheelsHTML(){
+    return '<div class="wheels"><div class="wheel"></div><div class="wheel"></div></div>';
+  }
+
+  /* ================= Guided mode ================= */
+  function pickWord(){
+    var words = pack().words;
+    var next = words[Math.floor(Math.random() * words.length)];
+    var guard = 0;
+    while (words.length > 1 && next.w === state.lastWord && guard < 10){
+      next = words[Math.floor(Math.random() * words.length)];
+      guard++;
+    }
+    state.lastWord = next.w;
+    return next;
+  }
+
+  function newGuidedWord(){
+    state.busy = false;
+    state.current = pickWord();
+    state.selectedTileId = null;
+    var letters = shuffle(state.current.w.split(""));
+    // avoid handing over the word already solved by the shuffle
+    if (letters.join("") === state.current.w && letters.length > 1){
+      letters = shuffle(letters);
+    }
+    state.tiles = letters.map(function(ch, i){ return { id: "t" + i + "-" + Date.now(), letter: ch, used: false }; });
+    state.slots = state.current.w.split("").map(function(){ return null; });
+    els.clueEmoji.textContent = state.current.e;
+    els.clueTitle.textContent = pack().ui.whatIs;
+    els.clueText.textContent = state.current.c;
+    setClueTranslit();
+    els.guidedTrain.classList.remove("departing");
+    setFeedback(els.guidedFeedback, "", "");
+    renderGuided();
+    scrollTrainToEngine(els.guidedTrain);
+  }
+
+  function renderGuided(){
+    // Train: loco + one carriage slot per letter
+    var html = locoHTML();
+    state.slots.forEach(function(slot, i){
+      var target = state.current.w[i];
+      var vowel = carriageGreen(target, i);
+      var cls, inner;
+      var targetTr = hasTranslit() ? translitFor(target) : "";
+      if (slot){
+        cls = vowel ? "filled-vowel" : "filled-cons";
+        inner = charInnerHTML(slot.letter);
+      } else {
+        cls = vowel ? "empty-vowel" : "empty-cons";
+        // Empty Hindi / Urdu / Chinese carriages show the target
+        // letter's Roman reading as the hint (ka, b, pinyin…).
+        inner = '<span class="slot-hint">' + (targetTr || (isZh() ? "字" : (isHi() ? hiHint(target, vowel) : (vowel ? vowelShort() : consShort())))) + '</span>';
+      }
+      html += '<div class="carriage slot ' + cls + '" data-slot="' + i + '" role="button" tabindex="0" ' +
+        'aria-label="Carriage ' + (i + 1) + (slot ? ", " + (isDiacritic(slot.letter) ? markName(slot.letter) + " vowel mark" : "letter " + slot.letter) + (targetTr ? " (" + targetTr + ")" : "") : ", empty" + (targetTr ? ", hint " + targetTr : "")) + '">' +
+        '<div class="carriage-body">' + inner + '</div>' + wheelsHTML() +
+        '<div class="carriage-label">' + (i + 1) + '</div></div>';
+    });
+    els.guidedTrain.innerHTML = html;
+
+    // Tiles
+    els.guidedTiles.innerHTML = "";
+    state.tiles.forEach(function(tile){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tile" + (!isZh() && isVowel(tile.letter) ? " vowel-tile" : "") + (tile.used ? " used" : "");
+      b.innerHTML = charInnerHTML(tile.letter);
+      b.draggable = !tile.used;
+      var tileTr = hasTranslit() ? translitFor(tile.letter) : "";
+      b.setAttribute("aria-label", (isDiacritic(tile.letter) ? markName(tile.letter) + " vowel mark" : "Letter " + tile.letter) + (tileTr ? " (" + tileTr + ")" : ""));
+      b.addEventListener("click", function(){ onTileTap(tile.id); });
+      b.addEventListener("dragstart", function(ev){
+        ev.dataTransfer.setData("text/plain", tile.id);
+        ev.dataTransfer.effectAllowed = "move";
+      });
+      els.guidedTiles.appendChild(b);
+    });
+
+    // Slot interactions
+    var slotEls = els.guidedTrain.querySelectorAll("[data-slot]");
+    slotEls.forEach(function(el){
+      var idx = parseInt(el.getAttribute("data-slot"), 10);
+      el.addEventListener("click", function(){ onSlotTap(idx); });
+      el.addEventListener("keydown", function(ev){
+        if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); onSlotTap(idx); }
+      });
+      el.addEventListener("dragover", function(ev){ ev.preventDefault(); el.classList.add("dragover"); });
+      el.addEventListener("dragleave", function(){ el.classList.remove("dragover"); });
+      el.addEventListener("drop", function(ev){
+        ev.preventDefault();
+        el.classList.remove("dragover");
+        var id = ev.dataTransfer.getData("text/plain");
+        placeTile(id, idx);
+      });
+    });
+  }
+
+  function vowelLabel(){ return state.lang === "ar" ? "حرف مد" : ((state.lang === "ur" || state.lang === "ks") ? "حرفِ علت" : (state.lang === "hi" ? "स्वर" : (state.lang === "es" ? "vocal" : "vowel"))); }
+  function consLabel(){ return (state.lang === "ur" || state.lang === "ks" || state.lang === "ar") ? "حرفِ صحیح" : (state.lang === "hi" ? "व्यंजन" : (state.lang === "es" ? "consonante" : "consonant")); }
+  function vowelShort(){ return state.lang === "ar" ? "مد" : ((state.lang === "ur" || state.lang === "ks") ? "علت" : (state.lang === "zh" ? "字" : (state.lang === "hi" ? "स्वर" : (state.lang === "es" ? "vocal" : "vowel")))); }
+  function markShort(){ return state.lang === "ar" ? "تشكيل" : "اعراب"; }
+  function consShort(){ return (state.lang === "ur" || state.lang === "ks" || state.lang === "ar") ? "صحیح" : (state.lang === "zh" ? "字" : (state.lang === "hi" ? "व्यंजन" : (state.lang === "es" ? "cons." : "cons."))); }
+  function hiHint(target, vowel){
+    if (isCombiningHi(target)) return "\u25CC मात्रा";
+    return vowel ? "स्वर" : "व्यंजन";
+  }
+
+  function onTileTap(tileId){
+    if (state.busy) return;
+    var tile = state.tiles.find(function(t){ return t.id === tileId; });
+    if (!tile || tile.used) return;
+    speak(tile.letter);
+    var emptyIdx = state.slots.indexOf(null);
+    if (emptyIdx === -1) return;
+    placeTile(tileId, emptyIdx);
+  }
+
+  function onSlotTap(idx){
+    if (state.busy) return;
+    var slot = state.slots[idx];
+    if (slot){
+      // send the letter back to the tiles
+      var tile = state.tiles.find(function(t){ return t.id === slot.tileId; });
+      if (tile) tile.used = false;
+      state.slots[idx] = null;
+      setFeedback(els.guidedFeedback, "", "");
+      renderGuided();
+    }
+  }
+
+  function placeTile(tileId, slotIdx){
+    if (state.busy) return;
+    var tile = state.tiles.find(function(t){ return t.id === tileId; });
+    if (!tile || tile.used) return;
+    if (state.slots[slotIdx]){
+      // carriage taken: return its letter first
+      var old = state.tiles.find(function(t){ return t.id === state.slots[slotIdx].tileId; });
+      if (old) old.used = false;
+    }
+    tile.used = true;
+    state.slots[slotIdx] = { letter: tile.letter, tileId: tile.id };
+    renderGuided();
+    checkGuided();
+  }
+
+  function checkGuided(){
+    if (state.slots.indexOf(null) !== -1) return;
+    var built = state.slots.map(function(s){ return s.letter; }).join("");
+    if (built === state.current.w){
+      state.busy = true;
+      state.guidedBuilt++;
+      els.guidedCount.textContent = state.guidedBuilt;
+      els.starRow.textContent = "★".repeat(Math.min(state.guidedBuilt, 12));
+      setFeedback(els.guidedFeedback, pack().ui.successMsg ? pack().ui.successMsg.replace("{word}", built) : "🎉 " + built + "! All aboard — off it goes!", "good");
+      speakWord(built);
+      confetti();
+      addToDepot(built);
+      setTimeout(function(){
+        scrollTrainToEngine(els.guidedTrain);
+        els.guidedTrain.classList.add("departing");
+        setTimeout(newGuidedWord, 2100);
+      }, 900);
+    } else {
+      els.guidedTrain.classList.remove("shake");
+      void els.guidedTrain.offsetWidth;
+      els.guidedTrain.classList.add("shake");
+      setFeedback(els.guidedFeedback, pack().ui.tryMsg ? pack().ui.tryMsg.replace("{word}", built) : "Nearly! That spells " + built + " — tap a carriage to swap a letter.", "try");
+      speak(built.toLowerCase());
+    }
+  }
+
+  function setFeedback(el, msg, kind){
+    el.textContent = msg;
+    el.className = "feedback" + (kind ? " " + kind : "");
+  }
+
+  /* ================= Free build mode ================= */
+  function renderFree(){
+    var html = locoHTML();
+    if (state.freeLetters.length === 0){
+      html += '<div class="carriage slot empty-cons"><div class="carriage-body"><span class="slot-hint">' + (isZh() ? "+ 字" : "+ letter") + '</span></div>' + wheelsHTML() + '<div class="carriage-label">&nbsp;</div></div>';
+    }
+    state.freeLetters.forEach(function(ch, i){
+      var vowel = carriageGreen(ch, i);
+      var freeTr = hasTranslit() ? translitFor(ch) : "";
+      html += '<div class="carriage free" data-free="' + i + '" role="button" tabindex="0" aria-label="' + (isDiacritic(ch) ? markName(ch) + " vowel mark" : "Letter " + ch) + (freeTr ? " (" + freeTr + ")" : "") + ', tap to remove">' +
+        '<div class="carriage-body ' + (vowel ? "vowel" : "cons") + '">' + charInnerHTML(ch) + '</div>' + wheelsHTML() +
+        '<div class="carriage-label">' + (isZh() ? ("字 " + (i + 1)) : (isDiacritic(ch) ? markShort() : (isHi() && isCombiningHi(ch) ? "मात्रा" : (vowel ? vowelShort() : consShort())))) + '</div></div>';
+    });
+    els.freeTrain.innerHTML = html;
+    els.freeTrain.querySelectorAll("[data-free]").forEach(function(el){
+      var idx = parseInt(el.getAttribute("data-free"), 10);
+      function remove(){
+        if (state.freeBusy) return;
+        state.freeLetters.splice(idx, 1);
+        setFeedback(els.freeFeedback, "", "");
+        renderFree();
+      }
+      el.addEventListener("click", remove);
+      el.addEventListener("keydown", function(ev){
+        if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); remove(); }
+      });
+    });
+    var word = state.freeLetters.join("");
+    els.freePreview.textContent = word;
+    var wordTr = (isHi() || isUr() || isAr() || isKs()) && word ? wordTranslitFor(state.lang, word) : "";
+    els.freeTranslit.textContent = wordTr ? "Roman: " + wordTr : "";
+    els.freeTranslit.hidden = !wordTr;
+    els.freeDepartBtn.disabled = state.freeLetters.length < 2 || state.freeBusy;
+  }
+
+  function renderAlphabet(){
+    els.alphabet.innerHTML = "";
+    var letters = pack().alphabet ? pack().alphabet.slice()
+      : (state.lang === "es"
+        ? "ABCDEFGHIJKLMNÑOPQRSTUVWXYZÁÉÍÓÚ".split("")
+        : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""));
+    letters.forEach(function(ch){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tile" + (!isZh() && isVowel(ch) ? " vowel-tile" : "");
+      b.innerHTML = charInnerHTML(ch);
+      var shedTr = hasTranslit() ? translitFor(ch) : "";
+      b.setAttribute("aria-label", (isDiacritic(ch) ? "Add " + markName(ch) + " vowel mark" : (isZh() ? "Add character " : "Add letter ") + ch) + (shedTr ? " (" + shedTr + ")" : ""));
+      b.addEventListener("click", function(){
+        if (state.freeBusy) return;
+        if (state.freeLetters.length >= 12){
+          setFeedback(els.freeFeedback, "That's a very long train! 12 carriages is the most for now.", "try");
+          return;
+        }
+        state.freeLetters.push(ch);
+        speak(ch);
+        setFeedback(els.freeFeedback, "", "");
+        renderFree();
+        scrollTrainToNewest(els.freeTrain);
+      });
+      els.alphabet.appendChild(b);
+    });
+  }
+
+  function freeDepart(){
+    if (state.freeLetters.length < 2 || state.freeBusy) return;
+    state.freeBusy = true;
+    var word = state.freeLetters.join("");
+    setFeedback(els.freeFeedback, "🚂 " + word + " — off it goes!", "good");
+    speakWord(word);
+    confetti();
+    addToDepot(word);
+    els.freeDepartBtn.disabled = true;
+    setTimeout(function(){
+      scrollTrainToEngine(els.freeTrain);
+      els.freeTrain.classList.add("departing");
+      setTimeout(function(){
+        els.freeTrain.classList.remove("departing");
+        state.freeLetters = [];
+        state.freeBusy = false;
+        setFeedback(els.freeFeedback, "", "");
+        renderFree();
+      }, 2100);
+    }, 800);
+  }
+
+  /* ================= Depot ================= */
+  // Which language dropdowns the learner has opened or closed by
+  // hand this visit; languages not listed here follow the default
+  // (only the currently selected language starts expanded, the rest
+  // stay collapsed to save space).
+  var depotOpen = {};
+  function addToDepot(word){
+    state.depot.unshift({ word: word, lang: state.lang });
+    // A newly parked train should be seen parking: forget any
+    // by-hand collapse of its language so the default (currently
+    // selected language expanded) opens its dropdown. It collapses
+    // again by default once another language is selected.
+    delete depotOpen[state.lang];
+    renderDepot();
+  }
+  function renderDepot(){
+    els.depotList.innerHTML = "";
+    els.depotEmpty.style.display = state.depot.length ? "none" : "";
+    els.depotCount.textContent = state.depot.length + (state.depot.length === 1 ? " word parked" : " words parked");
+    // Words are parked language by language, never mixed: one
+    // dropdown list per language, in timetable order (the language
+    // dropdown order). Each collapsed row shows the language name
+    // and its word count; tapping it expands that language's words,
+    // tapping again collapses it. Guided, Free Build and custom
+    // words all park in their own language's list, newest first.
+    Object.keys(PACKS).forEach(function(pid){
+      var items = state.depot.filter(function(it){ return it.lang === pid; });
+      if (!items.length) return;
+      var group = document.createElement("details");
+      group.className = "depot-group";
+      group.setAttribute("data-lang", pid);
+      group.open = (pid in depotOpen) ? depotOpen[pid] : pid === state.lang;
+      var head = document.createElement("summary");
+      head.className = "depot-group-head";
+      head.setAttribute("aria-label", PACKS[pid].label + ", " + items.length + (items.length === 1 ? " word" : " words") + " parked");
+      var name = document.createElement("span");
+      name.textContent = PACKS[pid].label;
+      var count = document.createElement("span");
+      count.className = "depot-group-count";
+      count.textContent = items.length + (items.length === 1 ? " word" : " words");
+      var chevron = document.createElement("span");
+      chevron.className = "depot-chevron";
+      chevron.setAttribute("aria-hidden", "true");
+      chevron.textContent = "▾";
+      head.appendChild(name);
+      head.appendChild(count);
+      head.appendChild(chevron);
+      // Remember the learner's own open/closed choice so re-renders
+      // (a new word parking, a Kashmiri correction) keep each
+      // language as they left it. The click fires before the
+      // dropdown toggles, so group.open is still the old state.
+      head.addEventListener("click", function(){
+        depotOpen[pid] = !group.open;
+      });
+      var list = document.createElement("div");
+      list.className = "depot-list";
+      items.forEach(function(item){
+        var chip = document.createElement("span");
+        chip.className = "depot-chip";
+        var label = document.createElement("span");
+        var depotTr = (item.lang === "hi" || item.lang === "ur" || item.lang === "ar" || item.lang === "ks") ? wordTranslitFor(item.lang, item.word) : "";
+        if (depotTr){
+          label.className = "depot-word";
+          var wordSpan = document.createElement("span");
+          wordSpan.textContent = item.word;
+          var trSpan = document.createElement("span");
+          trSpan.className = "depot-translit";
+          trSpan.textContent = depotTr;
+          label.appendChild(wordSpan);
+          label.appendChild(trSpan);
+          if (item.lang === "ks" && typeof ksIsCorrectedWord === "function" && ksIsCorrectedWord(item.word)){
+            var badgeSpan = document.createElement("span");
+            badgeSpan.className = "depot-badge";
+            badgeSpan.textContent = "✏️ corrected by you";
+            label.appendChild(badgeSpan);
+          }
+        } else {
+          label.textContent = item.word;
+        }
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", "Hear the word " + item.word);
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+        btn.addEventListener("click", function(){
+          speak(item.word.toLowerCase(), PACKS[item.lang].lang);
+        });
+        chip.appendChild(label);
+        chip.appendChild(btn);
+        list.appendChild(chip);
+      });
+      group.appendChild(head);
+      group.appendChild(list);
+      els.depotList.appendChild(group);
+    });
+  }
+
+  /* ================= Wiring ================= */
+  Object.keys(PACKS).forEach(function(key){
+    var opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = PACKS[key].label;
+    els.langSelect.appendChild(opt);
+  });
+  function applyPackDirection(){
+    var rtl = pack().dir === "rtl";
+    // The Kashmiri word studio belongs to the Kashmiri pack only;
+    // the generic session-only add-word box steps aside for it, so
+    // Kashmiri words are always added the staying way.
+    var studio = $("ksStudio");
+    if (studio) studio.hidden = state.lang !== "ks";
+    var generic = $("genericAdd");
+    if (generic) generic.hidden = state.lang === "ks";
+    document.body.classList.toggle("pack-rtl", rtl);
+    document.body.classList.toggle("pack-zh", state.lang === "zh");
+    document.body.classList.toggle("pack-hi", state.lang === "hi");
+    document.body.classList.toggle("pack-ar", state.lang === "ar");
+    document.body.classList.toggle("pack-ks", state.lang === "ks");
+    document.documentElement.lang = state.lang === "zh" ? "zh-CN" : state.lang;
+    var cw = $("customWord");
+    if (cw) cw.placeholder = state.lang === "ar" ? "مثلاً كِتَاب" : (rtl ? "مثلاً کِتَاب" : (state.lang === "zh" ? "例如 苹果" : (state.lang === "hi" ? "जैसे किताब" : "e.g. PIZZA")));
+    var shedNote = $("shedNote");
+    if (shedNote) shedNote.textContent = rtl ? "Every letter and vowel mark (اعراب), as many times as you need it." : (state.lang === "hi" ? "Every letter and matra, as many times as you need it." : (state.lang === "zh" ? "Every character, as many times as you need it." : "Every letter, as many times as you need it."));
+    document.querySelectorAll(".legend-cons-text").forEach(function(el){
+      el.textContent = state.lang === "ar" ? "عربة زرقاء · حرف صحيح (blue · consonant)" : (state.lang === "ks" ? "حرفِ صحیح والی گاڑی (blue · consonant)" : (state.lang === "ur" ? "حرفِ صحیح والی گاڑی" : (state.lang === "zh" ? "蓝色车厢 · 第 1、3 个字 (blue · 1st, 3rd… character)" : (state.lang === "hi" ? "नीली गाड़ी · व्यंजन (blue · consonant)" : "Consonant carriage"))));
+    });
+    document.querySelectorAll(".legend-vowel-text").forEach(function(el){
+      el.textContent = state.lang === "ar" ? "عربة خضراء · حرف مد وعلامة تشكيل (green · vowel letter & mark)" : (state.lang === "ks" ? "حرفِ علت اور اعراب والی گاڑی (green · vowel letter & mark)" : (state.lang === "ur" ? "حرفِ علت اور اعراب والی گاڑی" : (state.lang === "zh" ? "绿色车厢 · 第 2、4 个字 (green · 2nd, 4th… character)" : (state.lang === "hi" ? "हरी गाड़ी · स्वर और मात्रा (green · vowel & matra)" : "Vowel carriage"))));
+    });
+  }
+  els.langSelect.addEventListener("change", function(){
+    state.lang = els.langSelect.value;
+    $("langLabel").textContent = { ur:"زبان", ks:"زبان", ar:"اللغة", es:"Idioma", zh:"语言", hi:"भाषा" }[state.lang] || "Language";
+    applyPackDirection();
+    renderAlphabet();
+    newGuidedWord();
+    renderFree();
+    // The depot's dropdown for the newly selected language starts
+    // expanded (unless the learner closed it by hand).
+    renderDepot();
+    scrollTrainToEngine(els.freeTrain);
+  });
+
+  /* ---- Language-name speaker button ----
+     Languages are not displayed openly: they live in the dropdown
+     list and are selected there. The single discreet speaker button
+     beside the dropdown plays ONLY the pre-recorded clip of the
+     currently selected language's own name, spoken in that language
+     (CLIP_DATA["langname-en"] … ["langname-ar"], ["langname-ks"]).
+     The Urdu and Kashmiri name clips are the identical spoken
+     Hindustani forms recorded through the Hindi voice, like their
+     other clips; Arabic uses the Arabic voice. */
+  $("langNameBtn").addEventListener("click", function(){
+    var url = (typeof CLIP_DATA !== "undefined") ? CLIP_DATA["langname-" + state.lang] : null;
+    if (url) playClips([url]);
+  });
+
+  els.soundToggle.addEventListener("click", function(){
+    state.sound = !state.sound;
+    els.soundToggle.setAttribute("aria-pressed", state.sound ? "true" : "false");
+    if (!state.sound) stopSound();
+    if (state.sound) speak(state.lang === "ks" && typeof ksCorrectedSpellingOf === "function" ? ksCorrectedSpellingOf("سَلَام") : ((state.lang === "ur" || state.lang === "ar") ? "سلام" : (state.lang === "es" ? "¡Hola!" : (state.lang === "zh" ? "你好" : (state.lang === "hi" ? "नमस्ते" : "Hello!")))));
+  });
+
+  function setMode(mode){
+    state.mode = mode;
+    els.tabGuided.classList.toggle("active", mode === "guided");
+    els.tabFree.classList.toggle("active", mode === "free");
+    els.guidedMode.hidden = mode !== "guided";
+    els.freeMode.hidden = mode !== "free";
+  }
+  els.tabGuided.addEventListener("click", function(){ setMode("guided"); });
+  els.tabFree.addEventListener("click", function(){ setMode("free"); });
+
+  $("hintBtn").addEventListener("click", function(){
+    if (state.busy || !state.current) return;
+    // reveal the first empty or wrong carriage
+    for (var i = 0; i < state.slots.length; i++){
+      var target = state.current.w[i];
+      if (!state.slots[i] || state.slots[i].letter !== target){
+        if (state.slots[i]){
+          var old = state.tiles.find(function(t){ return t.id === state.slots[i].tileId; });
+          if (old) old.used = false;
+          state.slots[i] = null;
+        }
+        var tile = state.tiles.find(function(t){ return !t.used && t.letter === target; });
+        if (tile){
+          tile.used = true;
+          state.slots[i] = { letter: tile.letter, tileId: tile.id };
+          speak(target);
+          renderGuided();
+          checkGuided();
+        }
+        return;
+      }
+    }
+  });
+  $("sayWordBtn").addEventListener("click", function(){
+    if (state.current) speakWord(state.current.w);
+  });
+  $("skipBtn").addEventListener("click", function(){
+    if (!state.busy) newGuidedWord();
+  });
+  $("shuffleBtn").addEventListener("click", function(){
+    if (state.busy) return;
+    var free = state.tiles.filter(function(t){ return !t.used; });
+    var shuffled = shuffle(free);
+    var order = shuffled.map(function(t){ return t.id; });
+    state.tiles.sort(function(a, b){ return order.indexOf(a.id) - order.indexOf(b.id); });
+    // keep used tiles stable at the end of the visual order is unnecessary; simple re-render:
+    renderGuided();
+  });
+  $("clearBtn").addEventListener("click", function(){
+    if (state.busy) return;
+    state.tiles.forEach(function(t){ t.used = false; });
+    state.slots = state.slots.map(function(){ return null; });
+    setFeedback(els.guidedFeedback, "", "");
+    renderGuided();
+  });
+
+  $("freeSayBtn").addEventListener("click", function(){
+    if (state.freeLetters.length) speakWord(state.freeLetters.join(""));
+  });
+  $("freeClearBtn").addEventListener("click", function(){
+    if (state.freeBusy) return;
+    state.freeLetters = [];
+    setFeedback(els.freeFeedback, "", "");
+    renderFree();
+  });
+  els.freeDepartBtn.addEventListener("click", freeDepart);
+
+  $("addWordBtn").addEventListener("click", function(){
+    var input = $("customWord");
+    var emojiInput = $("customEmoji");
+    var fb = $("addFeedback");
+    var raw;
+    if (pack().alphabet){
+      raw = (input.value || "").split("").filter(function(ch){ return pack().alphabet.indexOf(ch) !== -1; }).join("");
+    } else {
+      raw = (input.value || "").toUpperCase().replace(/[^A-ZÁÉÍÓÚÑ]/g, "");
+    }
+    if (raw.length < 2){ fb.textContent = "Give your word at least 2 letters."; return; }
+    if (raw.length > 14){ fb.textContent = "14 letters and marks is the longest train for now."; return; }
+    var emoji = (emojiInput.value || "🔤").trim() || "🔤";
+    pack().words.push({ w: raw, e: emoji, c: pack().ui.ownWord || "Your very own word!" });
+    fb.textContent = "Added! " + raw + " is now on the " + pack().label + " timetable.";
+    input.value = ""; emojiInput.value = "";
+    if (state.mode === "guided" && !state.busy){
+      state.current = pack().words[pack().words.length - 1];
+      state.lastWord = raw;
+      state.selectedTileId = null;
+      var letters = shuffle(raw.split(""));
+      if (letters.join("") === raw && letters.length > 1) letters = shuffle(letters);
+      state.tiles = letters.map(function(ch, i){ return { id: "t" + i + "-" + Date.now(), letter: ch, used: false }; });
+      state.slots = raw.split("").map(function(){ return null; });
+      els.clueEmoji.textContent = emoji;
+      els.clueTitle.textContent = pack().ui.whatIs;
+      els.clueText.textContent = pack().ui.ownWord || "Your very own word!";
+      setClueTranslit();
+      els.guidedTrain.classList.remove("departing");
+      setFeedback(els.guidedFeedback, "", "");
+      renderGuided();
+      scrollTrainToEngine(els.guidedTrain);
+    }
+  });
+
+  /* ================= Kashmiri word studio =================
+     Kashmiri's central vowels (ə, ə̄, ɨ), ɔ and secondary
+     articulations are mispronounced by the closest-voice (Hindi)
+     recordings. So in the Kashmiri pack the learner can add a
+     word with its spelling, Roman transliteration, meaning and
+     picture clue, and its pronunciation recorded in their own
+     voice (microphone, or an uploaded audio file), and can
+     correct any built-in Kashmiri word — spelling, Roman
+     transliteration, meaning, picture clue and pronunciation —
+     when a built-in word is misspelled or mispronounced.
+
+     This copy is a static page with no server, so added words,
+     corrections, pronunciation overrides and their recordings
+     are kept in this browser's local storage on this device —
+     the form says so plainly. They are full members of the
+     Kashmiri pack on that device: Guided Trips rotation (with
+     carriages built from the corrected spelling), Free Build
+     recognition and the کٲشُر depot group, badged "corrected by
+     you", with the speaker playing the learner's recording.
+     Nothing is baked into the page itself; the built-in clips
+     stay as assets/*.mp3 files loaded only when tapped.       */
+  var KS_WORDS_KEY = "amuKsUserWordsV1";
+  var KS_OVERRIDES_KEY = "amuKsPronOverridesV1";
+  var KS_CORRECTIONS_KEY = "amuKsBuiltinCorrectionsV1";
+  var KS_MAX_AUDIO_CHARS = 2000000; /* ~1.5 MB of audio, per word */
+  var ksUserWords = [];   /* entry objects, also in PACKS.ks.words */
+  var ksOverrides = {};   /* original built-in spelling -> {w, t, audio} */
+  var ksCorrections = {}; /* original built-in spelling -> {w, t, c, e} */
+  var ksPendingAudio = null;
+  var ksCorrPendingAudio = null;
+  var ksEditingId = null;
+  var ksCorrectingOrigW = null; /* built-in word open in the correction form */
+  /* Built-in Kashmiri words, captured before learner words join:
+     the entry object itself (so a correction can be applied to the
+     pack in place), whether it is a Guided Trips word or a
+     dictionary word, and its original fields for restore. */
+  var KS_BUILTIN = [];
+  (PACKS.ks.words || []).forEach(function(x){
+    KS_BUILTIN.push({ origW: x.w, entry: x, guided: true,
+      orig: { w: x.w, t: x.t || "", c: x.c || "", e: x.e || "" } });
+  });
+  (PACKS.ks.dictionary || []).forEach(function(x){
+    KS_BUILTIN.push({ origW: x.w, entry: x, guided: false,
+      orig: { w: x.w, t: x.t || "", c: "", e: "" } });
+  });
+  function ksBuiltinInfo(origW){
+    for (var i = 0; i < KS_BUILTIN.length; i++){
+      if (KS_BUILTIN[i].origW === origW) return KS_BUILTIN[i];
+    }
+    return null;
+  }
+  /* Is this spelling a built-in word as corrected by the learner? */
+  function ksIsCorrectedWord(word){
+    var t = String(word || "").trim();
+    if (!t) return false;
+    var keys = Object.keys(ksCorrections);
+    for (var i = 0; i < keys.length; i++){
+      var corr = ksCorrections[keys[i]];
+      if (corr && (corr.w === t || ksSkeleton(corr.w) === ksSkeleton(t))) return true;
+    }
+    return false;
+  }
+  /* The learner's corrected spelling of a built-in word, or the
+     built-in spelling itself when it has not been corrected. */
+  function ksCorrectedSpellingOf(origW){
+    var corr = ksCorrections[origW];
+    return corr && corr.w ? corr.w : origW;
+  }
+  /* Apply a correction (or, with corr === null, the original) to a
+     built-in entry in the pack itself, so Guided Trips, Free Build
+     recognition, transliteration and the depot all use it. A
+     dictionary word given a meaning joins Guided Trips; restoring
+     it, or clearing the meaning, sends it back to the dictionary. */
+  function ksApplyCorrection(info, corr){
+    var entry = info.entry;
+    var fields = corr || info.orig;
+    entry.w = fields.w;
+    entry.t = fields.t || "";
+    if (info.guided || fields.c){
+      entry.c = fields.c || info.orig.c || "Your Kashmiri word";
+      entry.e = fields.e || info.orig.e || "🔤";
+    } else {
+      delete entry.c;
+      delete entry.e;
+    }
+    entry.corrected = !!corr;
+    entry.origW = info.origW;
+    var inWords = PACKS.ks.words.indexOf(entry) !== -1;
+    var inDict = (PACKS.ks.dictionary || []).indexOf(entry) !== -1;
+    var wantWords = info.guided || !!fields.c;
+    if (wantWords && !inWords){
+      if (inDict) PACKS.ks.dictionary.splice(PACKS.ks.dictionary.indexOf(entry), 1);
+      PACKS.ks.words.push(entry);
+    } else if (!wantWords && !inDict){
+      if (inWords) PACKS.ks.words.splice(PACKS.ks.words.indexOf(entry), 1);
+      PACKS.ks.dictionary.push(entry);
+    }
+  }
+
+  function ksOwnAudio(word){
+    var t = String(word || "").trim();
+    if (!t) return null;
+    // Exact spelling first, then skeleton — with أ/إ folded to ا,
+    // so a studio word built with أ/إ carriages in Free Build
+    // still plays the learner's recording, never the approximate
+    // voice flattening its ə or ɨ.
+    var skeleton = ksSkeleton(t);
+    var ov = ksOverrides || {};
+    if (ov[t] && ov[t].audio) return ov[t].audio;
+    var keys = Object.keys(ov);
+    for (var i = 0; i < keys.length; i++){
+      if (ksSkeleton(keys[i]) === skeleton && ov[keys[i]].audio) return ov[keys[i]].audio;
+    }
+    // A corrected built-in word: its recording is keyed to the
+    // original built-in spelling, so the corrected spelling (built
+    // in Free Build, tapped in the depot, heard in Guided Trips)
+    // still plays the learner's voice, never the built-in clip.
+    var corrKeys = Object.keys(ksCorrections);
+    for (var ci = 0; ci < corrKeys.length; ci++){
+      var corr = ksCorrections[corrKeys[ci]];
+      if (corr && (corr.w === t || ksSkeleton(corr.w) === skeleton) &&
+          ov[corrKeys[ci]] && ov[corrKeys[ci]].audio){
+        return ov[corrKeys[ci]].audio;
+      }
+    }
+    var mine = ksUserWords || [];
+    for (var j = 0; j < mine.length; j++){
+      if (mine[j].w === t && mine[j].audio) return mine[j].audio;
+    }
+    for (var k = 0; k < mine.length; k++){
+      if (ksSkeleton(mine[k].w) === skeleton && mine[k].audio) return mine[k].audio;
+    }
+    return null;
+  }
+
+  function ksLoadJSON(key, fallback){
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      return parsed == null ? fallback : parsed;
+    } catch(e){ return fallback; }
+  }
+  function ksValidAudio(a){
+    return typeof a === "string" && a.indexOf("data:") === 0 &&
+      a.indexOf(";base64,") !== -1 && a.length <= KS_MAX_AUDIO_CHARS;
+  }
+  function ksPersist(){
+    try {
+      var words = ksUserWords.map(function(x){
+        return { id: x.id, w: x.w, t: x.t, c: x.c, e: x.e, audio: x.audio };
+      });
+      window.localStorage.setItem(KS_WORDS_KEY, JSON.stringify(words));
+      window.localStorage.setItem(KS_OVERRIDES_KEY, JSON.stringify(ksOverrides));
+      window.localStorage.setItem(KS_CORRECTIONS_KEY, JSON.stringify(ksCorrections));
+      return true;
+    } catch(e){ return false; }
+  }
+  var KS_FULL_MSG = "This browser's storage for the page is full, so that was not saved. " +
+    "Use a shorter recording (a few seconds) or a smaller, compressed audio file, " +
+    "or delete a word you no longer need below, then save again.";
+
+  function ksSetStatus(el, msg, kind){
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = "ks-status" + (kind ? " " + kind : "");
+  }
+
+  /* ---- Recorder: microphone with upload alternative ---- */
+  function ksSetupRecorder(cfg){
+    var recordBtn = $(cfg.record), stopBtn = $(cfg.stop),
+        upload = $(cfg.upload), preview = $(cfg.preview), status = $(cfg.status);
+    var recorder = null, chunks = [], stream = null, timer = null, startedAt = 0;
+
+    function showPreview(dataUrl){
+      if (!preview) return;
+      if (dataUrl){ preview.src = dataUrl; preview.hidden = false; }
+      else { preview.removeAttribute("src"); preview.hidden = true; }
+    }
+    function acceptAudio(dataUrl, sourceLabel){
+      if (!ksValidAudio(dataUrl)){
+        ksSetStatus(status, "That audio is too large to keep on this device. " +
+          "Please use a short clip of the word alone — a few seconds, compressed if you can.", "err");
+        return;
+      }
+      cfg.setAudio(dataUrl);
+      showPreview(dataUrl);
+      ksSetStatus(status, sourceLabel + " ready — press play to check it sounds right. " +
+        "Not happy? Record or upload again to replace it.", "good");
+    }
+    function readBlob(blob, sourceLabel){
+      var reader = new FileReader();
+      reader.onload = function(){ acceptAudio(String(reader.result || ""), sourceLabel); };
+      reader.onerror = function(){
+        ksSetStatus(status, "That audio could not be read. Please try recording again, or upload a different file.", "err");
+      };
+      reader.readAsDataURL(blob);
+    }
+    function stopTracks(){
+      if (stream){ stream.getTracks().forEach(function(tr){ try { tr.stop(); } catch(e){} }); stream = null; }
+      if (timer){ clearInterval(timer); timer = null; }
+      recordBtn.hidden = false;
+      stopBtn.hidden = true;
+      recordBtn.classList.remove("btn-recording");
+    }
+    function stopRecording(){
+      if (recorder && recorder.state !== "inactive"){ try { recorder.stop(); } catch(e){} }
+      else stopTracks();
+    }
+    recordBtn.addEventListener("click", function(){
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia ||
+          typeof window.MediaRecorder === "undefined"){
+        ksSetStatus(status, "Recording is not available in this browser. " +
+          "Please upload a short audio file of the word instead — that works just the same.", "err");
+        return;
+      }
+      ksSetStatus(status, "Asking for the microphone…", "");
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function(s){
+        stream = s;
+        chunks = [];
+        var mime = "";
+        ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"].forEach(function(m){
+          if (!mime && window.MediaRecorder.isTypeSupported && window.MediaRecorder.isTypeSupported(m)) mime = m;
+        });
+        try { recorder = mime ? new MediaRecorder(s, { mimeType: mime }) : new MediaRecorder(s); }
+        catch(e){ recorder = new MediaRecorder(s); }
+        recorder.ondataavailable = function(ev){ if (ev.data && ev.data.size) chunks.push(ev.data); };
+        recorder.onstop = function(){
+          var blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+          stopTracks();
+          if (!blob.size){
+            ksSetStatus(status, "Nothing was recorded. Please try again, a little closer to the microphone.", "err");
+            return;
+          }
+          readBlob(blob, "Recording");
+        };
+        recorder.start();
+        startedAt = Date.now();
+        recordBtn.hidden = true;
+        stopBtn.hidden = false;
+        stopBtn.textContent = "■ Stop (0s)";
+        ksSetStatus(status, "Recording… say the word clearly, then press Stop.", "");
+        timer = setInterval(function(){
+          var secs = Math.floor((Date.now() - startedAt) / 1000);
+          stopBtn.textContent = "■ Stop (" + secs + "s)";
+          if (secs >= 15) stopRecording();
+        }, 250);
+      }).catch(function(err){
+        stopTracks();
+        if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")){
+          ksSetStatus(status, "The microphone was not allowed, so nothing was recorded. " +
+            "You can allow it in the browser's site settings and try again — " +
+            "or simply upload a short audio file of the word instead.", "err");
+        } else if (err && err.name === "NotFoundError"){
+          ksSetStatus(status, "No microphone was found on this device. " +
+            "Please upload a short audio file of the word instead.", "err");
+        } else {
+          ksSetStatus(status, "Recording could not start here. " +
+            "Please upload a short audio file of the word instead.", "err");
+        }
+      });
+    });
+    stopBtn.addEventListener("click", stopRecording);
+    upload.addEventListener("change", function(){
+      var file = upload.files && upload.files[0];
+      upload.value = "";
+      if (!file) return;
+      if (file.size > 1500000){
+        ksSetStatus(status, "That file is too large to keep on this device (" +
+          Math.round(file.size / 1024) + " KB). Please use a short, compressed clip of the word alone.", "err");
+        return;
+      }
+      readBlob(file, "Uploaded audio");
+    });
+    return { showPreview: showPreview };
+  }
+
+  var ksRecorderUI = ksSetupRecorder({
+    record: "ksRecordBtn", stop: "ksStopBtn", upload: "ksUpload",
+    preview: "ksPreview", status: "ksRecStatus",
+    setAudio: function(a){ ksPendingAudio = a; }
+  });
+  var ksCorrRecorderUI = ksSetupRecorder({
+    record: "ksCorrRecordBtn", stop: "ksCorrStopBtn", upload: "ksCorrUpload",
+    preview: "ksCorrPreview", status: "ksCorrRecStatus",
+    setAudio: function(a){ ksCorrPendingAudio = a; ksUpdateCorrClipWarn(); }
+  });
+
+  /* ---- Insert buttons for marks/signs that are hard to type ---- */
+  var KS_SPELLING_INSERTS = [
+    { insert: "\u0654", label: "\u25CC\u0654", title: "Insert ◌ٔ — hamza above, ə" },
+    { insert: "\u0655", label: "\u25CC\u0655", title: "Insert ◌ٕ — hamza below, ɨ" },
+    { insert: "\u065F", label: "\u25CC\u065F", title: "Insert ◌ٟ — wavy hamza below, ɨː" },
+    { insert: "\u065A", label: "\u25CC\u065A", title: "Insert ◌ٚ — small v above, short o/e" },
+    { insert: "\u0656", label: "\u25CC\u0656", title: "Insert ◌ٖ — subscript alef, iː" },
+    { insert: "\u0657", label: "\u25CC\u0657", title: "Insert ◌ٗ — inverted damma, uː" },
+    { insert: "\u064E", label: "\u25CC\u064E", title: "Insert ◌َ — zabar, a" },
+    { insert: "\u064F", label: "\u25CC\u064F", title: "Insert ◌ُ — pesh, u" },
+    { insert: "\u0650", label: "\u25CC\u0650", title: "Insert ◌ِ — zer, i" },
+    { insert: "\u0652", label: "\u25CC\u0652", title: "Insert ◌ْ — jazm, no vowel" },
+    { insert: "\u0651", label: "\u25CC\u0651", title: "Insert ◌ّ — tashdeed, doubled letter" },
+    { insert: "ٲ", label: "ٲ", title: "Insert ٲ — əː" },
+    { insert: "أ", label: "أ", title: "Insert أ — word-initial ə" },
+    { insert: "إ", label: "إ", title: "Insert إ — word-initial ɨ" },
+    { insert: "ۄ", label: "ۄ", title: "Insert ۄ — ɔ" },
+    { insert: "ؠ", label: "ؠ", title: "Insert ؠ — palatalisation, ʲ" }
+  ];
+  var KS_TRANSLIT_INSERTS = ["ə", "ə\u0304", "ɨ", "ɔ", "ʰ", "ʲ", "ʷ", "ā", "ī", "ū"].map(function(ch){
+    return { insert: ch, label: ch, title: "Insert " + ch };
+  });
+  function ksBuildInsertRow(rowId, inputId, items, markClass){
+    var row = $(rowId), input = $(inputId);
+    if (!row || !input) return;
+    items.forEach(function(item){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ks-insert-btn" + (markClass ? " ks-insert-mark" : "");
+      b.textContent = item.label;
+      b.title = item.title;
+      b.setAttribute("aria-label", item.title);
+      // Keep the cursor where it is in the spelling/reading box:
+      // insert there, then put the cursor after the inserted sign.
+      b.addEventListener("mousedown", function(ev){ ev.preventDefault(); });
+      b.addEventListener("click", function(ev){
+        ev.preventDefault();
+        var start = typeof input.selectionStart === "number" ? input.selectionStart : input.value.length;
+        var end = typeof input.selectionEnd === "number" ? input.selectionEnd : start;
+        input.value = input.value.slice(0, start) + item.insert + input.value.slice(end);
+        var caret = start + item.insert.length;
+        input.focus();
+        try { input.setSelectionRange(caret, caret); } catch(e){}
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      row.appendChild(b);
+    });
+  }
+  ksBuildInsertRow("ksSpellingInserts", "ksSpelling", KS_SPELLING_INSERTS, true);
+  ksBuildInsertRow("ksTranslitInserts", "ksTranslit", KS_TRANSLIT_INSERTS, false);
+  ksBuildInsertRow("ksCorrSpellingInserts", "ksCorrSpelling", KS_SPELLING_INSERTS, true);
+  ksBuildInsertRow("ksCorrTranslitInserts", "ksCorrTranslit", KS_TRANSLIT_INSERTS, false);
+
+  function ksLoadGuided(entry){
+    setMode("guided");
+    state.current = entry;
+    state.lastWord = entry.w;
+    state.busy = false;
+    state.selectedTileId = null;
+    var letters = shuffle(entry.w.split(""));
+    if (letters.join("") === entry.w && letters.length > 1) letters = shuffle(letters);
+    state.tiles = letters.map(function(ch, i){ return { id: "t" + i + "-" + Date.now(), letter: ch, used: false }; });
+    state.slots = entry.w.split("").map(function(){ return null; });
+    els.clueEmoji.textContent = entry.e || "🔤";
+    els.clueTitle.textContent = pack().ui.whatIs;
+    els.clueText.textContent = entry.c;
+    setClueTranslit();
+    els.guidedTrain.classList.remove("departing");
+    setFeedback(els.guidedFeedback, "", "");
+    renderGuided();
+    scrollTrainToEngine(els.guidedTrain);
+  }
+
+  function ksResetForm(){
+    ksEditingId = null;
+    ksPendingAudio = null;
+    $("ksSpelling").value = "";
+    $("ksTranslit").value = "";
+    $("ksMeaning").value = "";
+    $("ksEmoji").value = "";
+    ksRecorderUI.showPreview(null);
+    ksSetStatus($("ksRecStatus"), "", "");
+    $("ksSaveBtn").textContent = "Save word to the Kashmiri pack";
+    $("ksCancelEditBtn").hidden = true;
+  }
+
+  function ksStorageNote(){
+    var bytes = 0;
+    try {
+      bytes = (window.localStorage.getItem(KS_WORDS_KEY) || "").length +
+              (window.localStorage.getItem(KS_OVERRIDES_KEY) || "").length +
+              (window.localStorage.getItem(KS_CORRECTIONS_KEY) || "").length;
+    } catch(e){}
+    var ovCount = Object.keys(ksOverrides).length;
+    var corrCount = Object.keys(ksCorrections).length;
+    $("ksStorageNote").textContent =
+      ksUserWords.length + (ksUserWords.length === 1 ? " word" : " words") + " added" +
+      (corrCount ? ", " + corrCount + (corrCount === 1 ? " built-in word" : " built-in words") + " corrected" : "") +
+      (ovCount ? ", " + ovCount + (ovCount === 1 ? " built-in word" : " built-in words") + " re-recorded" : "") +
+      (bytes ? " — about " + Math.max(1, Math.round(bytes / 1024)) + " KB kept on this device."
+             : " — nothing kept on this device yet.");
+  }
+
+  function ksArmDelete(btn, label, action){
+    if (btn.getAttribute("data-armed") === "1"){ action(); return; }
+    btn.setAttribute("data-armed", "1");
+    btn.textContent = "Tap again to " + label;
+    btn.classList.add("btn-danger");
+    setTimeout(function(){
+      btn.removeAttribute("data-armed");
+      btn.textContent = label.charAt(0).toUpperCase() + label.slice(1);
+      btn.classList.remove("btn-danger");
+    }, 4000);
+  }
+
+  function ksRenderManage(){
+    var list = $("ksManageList");
+    list.innerHTML = "";
+    var touchedBuiltins = KS_BUILTIN.filter(function(info){
+      return ksCorrections[info.origW] || ksOverrides[info.origW];
+    });
+    $("ksManageEmpty").hidden = ksUserWords.length > 0 || touchedBuiltins.length > 0;
+    ksUserWords.forEach(function(entry){
+      var li = document.createElement("li");
+      var emoji = document.createElement("span");
+      emoji.textContent = entry.e || "🔤";
+      emoji.setAttribute("aria-hidden", "true");
+      var word = document.createElement("span");
+      word.className = "ks-word";
+      word.textContent = entry.w;
+      var meta = document.createElement("span");
+      meta.className = "ks-meta";
+      meta.textContent = entry.t + (entry.c ? " · " + entry.c : "");
+      var spacer = document.createElement("span");
+      spacer.className = "ks-spacer";
+      var play = document.createElement("button");
+      play.type = "button"; play.className = "btn btn-ghost"; play.textContent = "🔊 Hear";
+      play.setAttribute("aria-label", "Hear your recording of " + entry.w);
+      play.addEventListener("click", function(){ playClips([entry.audio]); });
+      var practise = document.createElement("button");
+      practise.type = "button"; practise.className = "btn btn-ghost"; practise.textContent = "🚂 Practise";
+      practise.addEventListener("click", function(){ ksLoadGuided(entry); });
+      var edit = document.createElement("button");
+      edit.type = "button"; edit.className = "btn btn-ghost"; edit.textContent = "✏️ Edit";
+      edit.addEventListener("click", function(){
+        ksEditingId = entry.id;
+        ksPendingAudio = entry.audio;
+        $("ksSpelling").value = entry.w;
+        $("ksTranslit").value = entry.t;
+        $("ksMeaning").value = entry.c === "Your Kashmiri word" ? "" : entry.c;
+        $("ksEmoji").value = entry.e || "";
+        ksRecorderUI.showPreview(entry.audio);
+        ksSetStatus($("ksRecStatus"), "Your saved recording is kept unless you record or upload a new one.", "");
+        ksSetStatus($("ksFormStatus"), "Editing " + entry.w + " (" + entry.t + ").", "");
+        $("ksSaveBtn").textContent = "Save changes";
+        $("ksCancelEditBtn").hidden = false;
+        $("ksStudio").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "btn btn-ghost"; del.textContent = "Delete";
+      del.setAttribute("aria-label", "Delete your word " + entry.w);
+      del.addEventListener("click", function(){
+        ksArmDelete(del, "delete", function(){
+          ksUserWords = ksUserWords.filter(function(x){ return x.id !== entry.id; });
+          PACKS.ks.words = PACKS.ks.words.filter(function(x){ return x.id !== entry.id; });
+          ksPersist();
+          if (ksEditingId === entry.id) ksResetForm();
+          if (state.current && state.current.id === entry.id && state.lang === "ks") newGuidedWord();
+          ksRenderManage();
+          ksSetStatus($("ksFormStatus"), entry.w + " (" + entry.t + ") removed from the pack on this device.", "");
+        });
+      });
+      [emoji, word, meta, spacer, play, practise, edit, del].forEach(function(n){ li.appendChild(n); });
+      list.appendChild(li);
+    });
+    /* Built-in words the learner has corrected and/or re-recorded:
+       one entry each, with restoring the original and removing the
+       recording kept as separate choices. */
+    touchedBuiltins.forEach(function(info){
+      var corr = ksCorrections[info.origW];
+      var ov = ksOverrides[info.origW];
+      var entry = info.entry;
+      var li = document.createElement("li");
+      var emoji = document.createElement("span");
+      emoji.textContent = entry.e || "🔤";
+      emoji.setAttribute("aria-hidden", "true");
+      var word = document.createElement("span");
+      word.className = "ks-word";
+      word.textContent = entry.w;
+      var meta = document.createElement("span");
+      meta.className = "ks-meta";
+      meta.textContent = (entry.t ? entry.t + " · " : "") +
+        (corr && corr.w !== info.origW ? "originally " + info.origW + " · " : "") +
+        "built-in word";
+      li.appendChild(emoji);
+      li.appendChild(word);
+      li.appendChild(meta);
+      if (corr){
+        var corrBadge = document.createElement("span");
+        corrBadge.className = "ks-badge";
+        corrBadge.textContent = "✏️ corrected by you";
+        li.appendChild(corrBadge);
+      }
+      if (ov){
+        var voiceBadge = document.createElement("span");
+        voiceBadge.className = "ks-badge";
+        voiceBadge.textContent = "🎙️ in your voice";
+        li.appendChild(voiceBadge);
+      }
+      var spacer = document.createElement("span");
+      spacer.className = "ks-spacer";
+      li.appendChild(spacer);
+      if (ov){
+        var play = document.createElement("button");
+        play.type = "button"; play.className = "btn btn-ghost"; play.textContent = "🔊 Hear";
+        play.setAttribute("aria-label", "Hear your recording of " + entry.w);
+        play.addEventListener("click", function(){ playClips([ov.audio]); });
+        li.appendChild(play);
+      }
+      if (PACKS.ks.words.indexOf(entry) !== -1){
+        var practise = document.createElement("button");
+        practise.type = "button"; practise.className = "btn btn-ghost"; practise.textContent = "🚂 Practise";
+        practise.addEventListener("click", function(){ ksLoadGuided(entry); });
+        li.appendChild(practise);
+      }
+      var editCorr = document.createElement("button");
+      editCorr.type = "button"; editCorr.className = "btn btn-ghost"; editCorr.textContent = "✏️ Edit correction";
+      editCorr.addEventListener("click", function(){
+        ksSelectBuiltin(info.origW);
+        $("ksCorrectForm").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      li.appendChild(editCorr);
+      if (corr){
+        var restore = document.createElement("button");
+        restore.type = "button"; restore.className = "btn btn-ghost"; restore.textContent = "Restore original";
+        restore.setAttribute("aria-label", "Restore the original built-in word " + info.origW);
+        restore.addEventListener("click", function(){
+          ksArmDelete(restore, "restore original", function(){
+            ksRestoreBuiltin(info, $("ksCorrStatus"));
+          });
+        });
+        li.appendChild(restore);
+      }
+      if (ov){
+        var remove = document.createElement("button");
+        remove.type = "button"; remove.className = "btn btn-ghost"; remove.textContent = "Remove recording";
+        remove.setAttribute("aria-label", "Remove your recording of " + entry.w);
+        remove.addEventListener("click", function(){
+          ksArmDelete(remove, "remove recording", function(){
+            ksRemoveBuiltinRecording(info, $("ksCorrStatus"));
+          });
+        });
+        li.appendChild(remove);
+      }
+      list.appendChild(li);
+    });
+    ksStorageNote();
+  }
+
+  $("ksWordForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var status = $("ksFormStatus");
+    var spelling = ($("ksSpelling").value || "").replace(/[\s\u200C\u200D]/g, "");
+    var translit = ($("ksTranslit").value || "").trim();
+    var meaning = ($("ksMeaning").value || "").trim();
+    var emoji = ($("ksEmoji").value || "").trim() || "🔤";
+    if (!spelling){
+      ksSetStatus(status, "Please write the word's spelling in Perso-Arabic script.", "err"); return;
+    }
+    if (!/^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+$/.test(spelling)){
+      ksSetStatus(status, "The spelling needs to be in Perso-Arabic script (کٲشُر حروف), " +
+        "with vowel marks and Kashmiri letters where the word needs them. " +
+        "Put the Roman reading in the transliteration box.", "err"); return;
+    }
+    var carriages = spelling.split("").length;
+    if (carriages < 2){
+      ksSetStatus(status, "Give the word at least 2 letters and marks, so it can ride as a train.", "err"); return;
+    }
+    if (carriages > 14){
+      ksSetStatus(status, "14 letters and marks is the longest train for now.", "err"); return;
+    }
+    if (!translit){
+      ksSetStatus(status, "Please add the Roman transliteration — with ə, ə̄, ɨ or ɔ where the word has those sounds — " +
+        "so learners can see how it is really said.", "err"); return;
+    }
+    if (!ksPendingAudio){
+      ksSetStatus(status, "Please record the word in your voice, or upload a short audio file of it, " +
+        "so it is pronounced the Kashmiri way and not by the approximate voice.", "err"); return;
+    }
+    var duplicate = ksUserWords.filter(function(x){
+      return x.w === spelling && x.id !== ksEditingId;
+    })[0];
+    if (duplicate){
+      ksSetStatus(status, spelling + " is already in your words below — use its Edit button to change it.", "err"); return;
+    }
+    var builtinClash = KS_BUILTIN.filter(function(info){ return info.entry.w === spelling; })[0];
+    if (builtinClash){
+      ksSetStatus(status, spelling + " is already a built-in word in the pack — " +
+        "use “Correct a built-in Kashmiri word” below to correct its spelling, reading or pronunciation.", "err"); return;
+    }
+    var entry, previous = null;
+    if (ksEditingId){
+      entry = ksUserWords.filter(function(x){ return x.id === ksEditingId; })[0];
+      if (!entry){ ksResetForm(); return; }
+      previous = { w: entry.w, t: entry.t, c: entry.c, e: entry.e, audio: entry.audio };
+      entry.w = spelling; entry.t = translit;
+      entry.c = meaning || "Your Kashmiri word"; entry.e = emoji;
+      entry.audio = ksPendingAudio;
+    } else {
+      entry = {
+        id: "ks-" + Date.now() + "-" + Math.floor(Math.random() * 100000),
+        w: spelling, t: translit, c: meaning || "Your Kashmiri word",
+        e: emoji, audio: ksPendingAudio, user: true
+      };
+      ksUserWords.push(entry);
+      PACKS.ks.words.push(entry);
+    }
+    if (!ksPersist()){
+      if (previous){
+        entry.w = previous.w; entry.t = previous.t; entry.c = previous.c;
+        entry.e = previous.e; entry.audio = previous.audio;
+      } else {
+        ksUserWords = ksUserWords.filter(function(x){ return x.id !== entry.id; });
+        PACKS.ks.words = PACKS.ks.words.filter(function(x){ return x.id !== entry.id; });
+      }
+      ksSetStatus(status, KS_FULL_MSG, "err");
+      return;
+    }
+    var wasEditing = !!previous;
+    ksResetForm();
+    ksRenderManage();
+    ksSetStatus(status, (wasEditing ? "Saved! " : "Added! ") + entry.w + " (" + entry.t +
+      ") now stays in the Kashmiri pack on this device, in your voice. " +
+      "Here it is in Guided Trips — build it and send the train off.", "good");
+    if (state.lang === "ks") ksLoadGuided(entry);
+  });
+  $("ksCancelEditBtn").addEventListener("click", function(){
+    ksResetForm();
+    ksSetStatus($("ksFormStatus"), "", "");
+  });
+
+  /* ---- Correcting a built-in Kashmiri word ----
+     Searchable list of every built-in word (Guided Trips and
+     dictionary); selecting one opens a correction form prefilled
+     with its spelling, transliteration, meaning and picture clue,
+     all editable, with pronunciation correction in the same form.
+     Corrections are keyed to the original built-in spelling in
+     local storage and applied to the pack entry itself, so Guided
+     Trips carriages, Free Build recognition and the depot all use
+     the corrected word, badged "corrected by you". Restoring the
+     original removes the correction only; a pronunciation
+     recording is removed separately. */
+  function ksSwapDepotWord(from, to){
+    if (!from || !to || from === to) return;
+    state.depot.forEach(function(item){
+      if (item.lang === "ks" && item.word === from) item.word = to;
+    });
+  }
+  function ksRenderBuiltinList(){
+    var list = $("ksBuiltinList");
+    if (!list) return;
+    var query = (($("ksBuiltinSearch").value || "").trim()).toLowerCase();
+    var guidedCount = KS_BUILTIN.filter(function(info){ return info.guided; }).length;
+    var shown = KS_BUILTIN.filter(function(info){
+      if (!query) return true;
+      var entry = info.entry;
+      var hay = [info.origW, entry.w, info.orig.t, entry.t || "",
+                 info.orig.c, entry.c || ""].join(" ").toLowerCase();
+      return hay.indexOf(query) !== -1 ||
+        stripAccents(hay).indexOf(stripAccents(query)) !== -1;
+    });
+    $("ksBuiltinCount").textContent = query
+      ? shown.length + " of " + KS_BUILTIN.length + " built-in words match."
+      : KS_BUILTIN.length + " built-in words — " + guidedCount + " Guided Trips, " +
+        (KS_BUILTIN.length - guidedCount) + " dictionary. Tap one to correct it.";
+    $("ksBuiltinEmpty").hidden = shown.length > 0;
+    list.innerHTML = "";
+    shown.forEach(function(info){
+      var entry = info.entry;
+      var corr = ksCorrections[info.origW];
+      var ov = ksOverrides[info.origW];
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ks-builtin-item" + (ksCorrectingOrigW === info.origW ? " selected" : "");
+      if (ksCorrectingOrigW === info.origW) btn.setAttribute("aria-current", "true");
+      btn.setAttribute("aria-label", "Correct the built-in word " + entry.w +
+        (entry.t ? " (" + entry.t + ")" : "") + (corr ? ", corrected by you" : ""));
+      var emoji = document.createElement("span");
+      emoji.textContent = entry.e || "🔤";
+      emoji.setAttribute("aria-hidden", "true");
+      var word = document.createElement("span");
+      word.className = "ks-word";
+      word.textContent = entry.w;
+      var meta = document.createElement("span");
+      meta.className = "ks-meta";
+      meta.textContent = (entry.t || "") +
+        (entry.c ? " · " + entry.c : "") +
+        (corr && corr.w !== info.origW ? " · originally " + info.origW +
+          (info.orig.t ? " (" + info.orig.t + ")" : "") : "");
+      btn.appendChild(emoji);
+      btn.appendChild(word);
+      btn.appendChild(meta);
+      var kind = document.createElement("span");
+      kind.className = "ks-badge ks-badge-kind";
+      kind.textContent = PACKS.ks.words.indexOf(entry) !== -1 ? "Guided Trips" : "Dictionary";
+      btn.appendChild(kind);
+      if (corr){
+        var corrBadge = document.createElement("span");
+        corrBadge.className = "ks-badge";
+        corrBadge.textContent = "✏️ corrected by you";
+        btn.appendChild(corrBadge);
+      }
+      if (ov){
+        var voiceBadge = document.createElement("span");
+        voiceBadge.className = "ks-badge";
+        voiceBadge.textContent = "🎙️ in your voice";
+        btn.appendChild(voiceBadge);
+      }
+      btn.addEventListener("click", function(){
+        ksSelectBuiltin(info.origW);
+        $("ksCorrectForm").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }
+  function ksUpdateCorrClipWarn(){
+    var warn = $("ksCorrClipWarn");
+    if (!warn) return;
+    if (!ksCorrectingOrigW){ warn.hidden = true; return; }
+    var spelling = ($("ksCorrSpelling").value || "").replace(/[\s\u200C\u200D]/g, "");
+    var hasRecording = !!ksCorrPendingAudio || !!ksOverrides[ksCorrectingOrigW];
+    warn.hidden = !(spelling && spelling !== ksCorrectingOrigW && !hasRecording);
+  }
+  /* Title, state note, buttons and recording preview for the word
+     open in the correction form — without touching typed fields. */
+  function ksSyncCorrectFormChrome(){
+    var info = ksBuiltinInfo(ksCorrectingOrigW);
+    if (!info) return;
+    var corr = ksCorrections[info.origW];
+    var ov = ksOverrides[info.origW];
+    $("ksCorrectOrigWord").textContent = info.origW;
+    $("ksCorrectOrigMeta").textContent = (info.orig.t ? "— " + info.orig.t + " · " : "· ") +
+      (info.guided ? "Guided Trips word" : "dictionary word");
+    $("ksCorrectState").textContent = corr
+      ? "✏️ Corrected by you on this device" +
+        (corr.w !== info.origW ? " — originally " + info.origW + "." : ".") +
+        " Edit the correction below, or restore the original."
+      : (ov
+        ? "🎙️ The pronunciation is already in your voice on this device; the spelling is still the built-in one. Correct any field below."
+        : "This is the built-in word as it ships. Correct any field that is misspelled, and record it if it is also mispronounced.");
+    $("ksCorrMeaningHelp").textContent = info.guided
+      ? "Shown as the clue in Guided Trips."
+      : "Dictionary word: leave the meaning blank to keep it out of Guided Trips, or add a meaning and picture clue and it will join Guided Trips too.";
+    var restoreBtn = $("ksCorrRestoreBtn");
+    restoreBtn.hidden = !corr;
+    restoreBtn.removeAttribute("data-armed");
+    restoreBtn.textContent = "Restore original";
+    restoreBtn.classList.remove("btn-danger");
+    var removeBtn = $("ksCorrRemoveRecBtn");
+    removeBtn.hidden = !ov;
+    removeBtn.removeAttribute("data-armed");
+    removeBtn.textContent = "Remove my recording";
+    removeBtn.classList.remove("btn-danger");
+    if (ksCorrPendingAudio){
+      ksCorrRecorderUI.showPreview(ksCorrPendingAudio);
+    } else {
+      ksCorrRecorderUI.showPreview(ov ? ov.audio : null);
+      ksSetStatus($("ksCorrRecStatus"), ov
+        ? "This is your recording — it is what the speaker plays for this word. Record again to replace it."
+        : "", "");
+    }
+    ksUpdateCorrClipWarn();
+  }
+  function ksFillCorrectForm(){
+    var info = ksBuiltinInfo(ksCorrectingOrigW);
+    if (!info) return;
+    $("ksCorrSpelling").value = info.entry.w;
+    $("ksCorrTranslit").value = info.entry.t || "";
+    $("ksCorrMeaning").value = info.entry.c || "";
+    $("ksCorrEmoji").value = info.entry.e || "";
+    ksSyncCorrectFormChrome();
+  }
+  function ksSelectBuiltin(origW){
+    if (!ksBuiltinInfo(origW)) return;
+    ksCorrectingOrigW = origW;
+    ksCorrPendingAudio = null;
+    $("ksCorrectForm").hidden = false;
+    ksSetStatus($("ksCorrStatus"), "", "");
+    ksFillCorrectForm();
+    ksRenderBuiltinList();
+  }
+  /* After a correction, restore or recording change: refresh every
+     place the word appears. Guided Trips is reloaded with the word
+     itself only when asked (saving a correction practises it). */
+  function ksAfterBuiltinChange(info, practise){
+    ksRenderBuiltinList();
+    ksRenderManage();
+    renderDepot();
+    if (state.lang === "ks"){
+      renderFree();
+      if (practise && PACKS.ks.words.indexOf(info.entry) !== -1){
+        ksLoadGuided(info.entry);
+      } else if (state.current === info.entry){
+        if (PACKS.ks.words.indexOf(info.entry) !== -1) ksLoadGuided(info.entry);
+        else newGuidedWord();
+      }
+    }
+  }
+  function ksRestoreBuiltin(info, statusEl){
+    var prevCorr = ksCorrections[info.origW] || null;
+    if (!prevCorr) return;
+    var prevW = info.entry.w;
+    var prevOv = ksOverrides[info.origW] || null;
+    delete ksCorrections[info.origW];
+    ksApplyCorrection(info, null);
+    if (prevOv){ prevOv.w = info.origW; prevOv.t = info.orig.t; }
+    if (!ksPersist()){
+      ksCorrections[info.origW] = prevCorr;
+      ksApplyCorrection(info, prevCorr);
+      if (prevOv){ prevOv.w = prevCorr.w; prevOv.t = prevCorr.t; }
+      ksSetStatus(statusEl, KS_FULL_MSG, "err");
+      return;
+    }
+    ksSwapDepotWord(prevW, info.origW);
+    if (ksCorrectingOrigW === info.origW){
+      ksCorrPendingAudio = null;
+      ksFillCorrectForm();
+    }
+    ksAfterBuiltinChange(info, false);
+    ksSetStatus(statusEl, "Original restored: " + info.origW +
+      (info.orig.t ? " (" + info.orig.t + ")" : "") + " is the built-in word again on this device." +
+      (prevOv ? " Your recording is kept — remove it separately if you no longer want it."
+              : " The built-in recording is used again."), "good");
+  }
+  function ksRemoveBuiltinRecording(info, statusEl){
+    var prevOv = ksOverrides[info.origW] || null;
+    if (!prevOv) return;
+    delete ksOverrides[info.origW];
+    if (!ksPersist()){
+      ksOverrides[info.origW] = prevOv;
+      ksSetStatus(statusEl, KS_FULL_MSG, "err");
+      return;
+    }
+    if (ksCorrectingOrigW === info.origW) ksSyncCorrectFormChrome();
+    ksAfterBuiltinChange(info, false);
+    var corr = ksCorrections[info.origW];
+    ksSetStatus(statusEl, "Your recording of " + info.entry.w +
+      " was removed; the built-in recording is used again." +
+      (corr && corr.w !== info.origW
+        ? " Note: your corrected spelling differs from the built-in word, so that recording may not match it."
+        : ""), "");
+  }
+  $("ksBuiltinSearch").addEventListener("input", ksRenderBuiltinList);
+  $("ksCorrSpelling").addEventListener("input", ksUpdateCorrClipWarn);
+  $("ksCorrCloseBtn").addEventListener("click", function(){
+    ksCorrectingOrigW = null;
+    ksCorrPendingAudio = null;
+    $("ksCorrectForm").hidden = true;
+    ksRenderBuiltinList();
+  });
+  $("ksCorrRestoreBtn").addEventListener("click", function(){
+    var info = ksBuiltinInfo(ksCorrectingOrigW);
+    if (!info || !ksCorrections[info.origW]) return;
+    ksArmDelete($("ksCorrRestoreBtn"), "restore original", function(){
+      ksRestoreBuiltin(info, $("ksCorrStatus"));
+    });
+  });
+  $("ksCorrRemoveRecBtn").addEventListener("click", function(){
+    var info = ksBuiltinInfo(ksCorrectingOrigW);
+    if (!info || !ksOverrides[info.origW]) return;
+    ksArmDelete($("ksCorrRemoveRecBtn"), "remove my recording", function(){
+      ksRemoveBuiltinRecording(info, $("ksCorrStatus"));
+    });
+  });
+  $("ksCorrectForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var info = ksBuiltinInfo(ksCorrectingOrigW);
+    var status = $("ksCorrStatus");
+    if (!info) return;
+    var spelling = ($("ksCorrSpelling").value || "").replace(/[\s\u200C\u200D]/g, "");
+    var translit = ($("ksCorrTranslit").value || "").trim();
+    var meaning = ($("ksCorrMeaning").value || "").trim();
+    var emoji = ($("ksCorrEmoji").value || "").trim();
+    if (!spelling){
+      ksSetStatus(status, "Please write the corrected spelling in Perso-Arabic script.", "err"); return;
+    }
+    if (!/^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+$/.test(spelling)){
+      ksSetStatus(status, "The spelling needs to be in Perso-Arabic script (کٲشُر حروف), " +
+        "with vowel marks and Kashmiri letters where the word needs them. " +
+        "Put the Roman reading in the transliteration box.", "err"); return;
+    }
+    var carriages = spelling.split("").length;
+    if (carriages < 2){
+      ksSetStatus(status, "Give the word at least 2 letters and marks, so it can ride as a train.", "err"); return;
+    }
+    if (carriages > 14){
+      ksSetStatus(status, "14 letters and marks is the longest train for now.", "err"); return;
+    }
+    if (!translit){
+      ksSetStatus(status, "Please add the Roman transliteration — with ə, ə̄, ɨ or ɔ where the word has those sounds — " +
+        "so learners can see how it is really said.", "err"); return;
+    }
+    if (info.guided && !meaning){
+      ksSetStatus(status, "Please keep a meaning / picture clue text, so Guided Trips can clue this word.", "err"); return;
+    }
+    var clash = KS_BUILTIN.filter(function(x){
+      return x.origW !== info.origW && x.entry.w === spelling;
+    })[0] || ksUserWords.filter(function(x){ return x.w === spelling; })[0];
+    if (clash){
+      ksSetStatus(status, spelling + " is already another word in the Kashmiri pack on this device — " +
+        "correct that word instead, or choose a different spelling.", "err"); return;
+    }
+    var corrFields = { w: spelling, t: translit, c: meaning,
+                       e: meaning ? (emoji || info.orig.e || "🔤") : "" };
+    var differs = corrFields.w !== info.orig.w || corrFields.t !== info.orig.t ||
+      corrFields.c !== info.orig.c || (corrFields.c && corrFields.e !== info.orig.e);
+    var prevCorr = ksCorrections[info.origW] || null;
+    var prevOv = ksOverrides[info.origW] || null;
+    var prevW = info.entry.w;
+    if (!differs && !ksCorrPendingAudio && !prevCorr){
+      ksSetStatus(status, "Nothing to change — that is already the built-in word. " +
+        "Edit a field, or record the pronunciation, then save.", "err"); return;
+    }
+    if (differs) ksCorrections[info.origW] = corrFields;
+    else delete ksCorrections[info.origW];
+    ksApplyCorrection(info, differs ? corrFields : null);
+    if (ksCorrPendingAudio){
+      ksOverrides[info.origW] = { w: spelling, t: translit, audio: ksCorrPendingAudio };
+    } else if (prevOv){
+      /* Spelling corrected without a new recording: the existing
+         recording is kept, and now belongs to the corrected word. */
+      prevOv.w = spelling;
+      prevOv.t = translit;
+    }
+    if (!ksPersist()){
+      if (prevCorr) ksCorrections[info.origW] = prevCorr;
+      else delete ksCorrections[info.origW];
+      if (prevOv) ksOverrides[info.origW] = prevOv;
+      else delete ksOverrides[info.origW];
+      ksApplyCorrection(info, prevCorr);
+      ksRenderBuiltinList();
+      ksRenderManage();
+      ksSetStatus(status, KS_FULL_MSG, "err");
+      return;
+    }
+    var hadRecording = !!ksOverrides[info.origW];
+    var savedWithRecording = !!ksCorrPendingAudio;
+    ksCorrPendingAudio = null;
+    ksSwapDepotWord(prevW, spelling);
+    ksFillCorrectForm();
+    ksAfterBuiltinChange(info, true);
+    var msg;
+    if (!differs && prevCorr){
+      msg = "Original restored: " + info.origW + " is the built-in word again on this device." +
+        (hadRecording ? " Your recording is kept." : "");
+    } else if (!differs){
+      msg = "Done — " + spelling + " (" + translit + ") will now be heard in your voice on this device, " +
+        "in Guided Trips, Free Build and the depot.";
+    } else {
+      msg = "Corrected! " + spelling + " (" + translit + ") now replaces " + info.origW +
+        " in the Kashmiri pack on this device — Guided Trips carriages, Free Build and the depot all use your correction, badged “corrected by you”." +
+        (savedWithRecording ? " It will be heard in your voice."
+          : hadRecording ? " Your earlier recording is kept for the corrected word."
+          : spelling !== info.origW
+            ? " ⚠️ No recording of yours yet, so the built-in recording will still play and may not match the corrected spelling — record it above to be sure."
+            : "");
+    }
+    ksSetStatus(status, msg, "good");
+  });
+
+  /* ---- Load what this device has kept, and join the pack ---- */
+  (function ksInit(){
+    var savedWords = ksLoadJSON(KS_WORDS_KEY, []);
+    if (Array.isArray(savedWords)){
+      savedWords.forEach(function(x){
+        if (x && typeof x.w === "string" && typeof x.t === "string" && ksValidAudio(x.audio)){
+          var entry = {
+            id: typeof x.id === "string" ? x.id : "ks-" + Math.floor(Math.random() * 100000000),
+            w: x.w, t: x.t,
+            c: typeof x.c === "string" && x.c ? x.c : "Your Kashmiri word",
+            e: typeof x.e === "string" && x.e ? x.e : "🔤",
+            audio: x.audio, user: true
+          };
+          ksUserWords.push(entry);
+          PACKS.ks.words.push(entry);
+        }
+      });
+    }
+    var savedOverrides = ksLoadJSON(KS_OVERRIDES_KEY, {});
+    if (savedOverrides && typeof savedOverrides === "object" && !Array.isArray(savedOverrides)){
+      Object.keys(savedOverrides).forEach(function(key){
+        var ov = savedOverrides[key];
+        if (ov && typeof ov.w === "string" && ksValidAudio(ov.audio)){
+          ksOverrides[key] = { w: ov.w, t: typeof ov.t === "string" ? ov.t : "", audio: ov.audio };
+        }
+      });
+    }
+    /* Built-in corrections kept on this device, applied to the pack
+       before the first Guided Trip is dealt, so a corrected word is
+       built from its corrected spelling straight away. */
+    var savedCorrections = ksLoadJSON(KS_CORRECTIONS_KEY, {});
+    if (savedCorrections && typeof savedCorrections === "object" && !Array.isArray(savedCorrections)){
+      Object.keys(savedCorrections).forEach(function(key){
+        var info = ksBuiltinInfo(key);
+        var corr = savedCorrections[key];
+        if (!info || !corr || typeof corr.w !== "string" || typeof corr.t !== "string") return;
+        var w = corr.w.replace(/[\s\u200C\u200D]/g, "");
+        if (w.length < 2 || w.length > 14 ||
+            !/^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+$/.test(w)) return;
+        var fields = { w: w, t: corr.t,
+                       c: typeof corr.c === "string" ? corr.c : "",
+                       e: typeof corr.e === "string" ? corr.e : "" };
+        ksCorrections[key] = fields;
+        ksApplyCorrection(info, fields);
+        if (ksOverrides[key]){ ksOverrides[key].w = fields.w; ksOverrides[key].t = fields.t; }
+      });
+    }
+    ksRenderBuiltinList();
+    ksRenderManage();
+  })();
+
+  /* ================= Start ================= */
+  applyPackDirection();
+  renderAlphabet();
+  newGuidedWord();
+  renderFree();
+  renderDepot();
+})();
+</script>
+</body>
+</html>
